@@ -1,111 +1,111 @@
-# Professional Portfolio Website
+# プロフェッショナルポートフォリオサイト
 
-A modern, responsive portfolio website built with HTML5, CSS3, and JavaScript featuring professional design, dark mode support, and interactive elements.
+HTML5、CSS3、JavaScriptで構築されたモダンでレスポンシブなポートフォリオサイト。プロフェッショナルなデザイン、ダークモード対応、インタラクティブな要素を特徴とします。
 
-## 🚀 Features
+## 🚀 機能
 
-### Design & UI/UX
-- **Responsive Design**: Fully responsive layout that works on all devices
-- **Dark/Light Mode**: Toggle between dark and light themes with persistent state
-- **Modern UI**: Clean, professional design with smooth animations
-- **Interactive Elements**: Hover effects, smooth scrolling, and dynamic animations
+### デザイン・UI/UX
+- **レスポンシブデザイン**: すべてのデバイスで動作する完全レスポンシブレイアウト
+- **ダーク/ライトモード**: 永続的な状態でダークとライトテーマを切り替え
+- **モダンUI**: スムーズなアニメーションを備えたクリーンでプロフェッショナルなデザイン
+- **インタラクティブ要素**: ホバー効果、スムーズスクロール、動的アニメーション
 
-### Technical Features
-- **Cross-page Theme Persistence**: Theme selection persists across all pages
-- **Professional Backgrounds**: Engineer-inspired background patterns using SVG
-- **Particle Effects**: Interactive particle background using particles.js
-- **Smooth Animations**: AOS (Animate On Scroll) library integration
-- **Loading Screen**: Professional loading animation
-- **Scroll Progress Bar**: Visual scroll progress indicator
+### 技術的特徴
+- **クロスページテーマ永続化**: テーマ選択がすべてのページで永続化
+- **プロフェッショナル背景**: SVGを使用したエンジニア風背景パターン
+- **パーティクル効果**: particles.jsを使用したインタラクティブなパーティクル背景
+- **スムーズアニメーション**: AOS（Animate On Scroll）ライブラリ統合
+- **ローディング画面**: プロフェッショナルなローディングアニメーション
+- **スクロール進行バー**: 視覚的なスクロール進行インジケーター
 
-### Sections
-- **Hero Section**: Animated introduction with typing effects
-- **About Section**: Professional background with code animation
-- **Skills Section**: Tabbed interface with animated progress bars
-- **Projects Section**: Interactive project cards with detailed pages
-- **Contact Section**: Contact form with social media links
+### セクション
+- **ヒーローセクション**: タイピング効果付きのアニメーション紹介
+- **自己紹介セクション**: コードアニメーション付きのプロフェッショナル背景
+- **スキルセクション**: アニメーション付きプログレスバーを持つタブインターフェース
+- **プロジェクトセクション**: 詳細ページ付きのインタラクティブプロジェクトカード
+- **お問い合わせセクション**: ソーシャルメディアリンク付きのコンタクトフォーム
 
-### Project Detail Pages
-- **EC Site Project**: E-commerce website showcase
-- **Task Management App**: Team collaboration tool
-- **Data Visualization Dashboard**: Business analytics dashboard
+### プロジェクト詳細ページ
+- **ECサイトプロジェクト**: Eコマースウェブサイトのショーケース
+- **タスク管理アプリ**: チームコラボレーションツール
+- **データ可視化ダッシュボード**: ビジネス分析ダッシュボード
 
-## 🛠️ Technologies Used
+## 🛠️ 使用技術
 
-- **HTML5**: Semantic markup and modern structure
-- **CSS3**: Advanced styling with Flexbox, Grid, and animations
-- **JavaScript (ES6+)**: Interactive functionality and theme management
-- **External Libraries**:
-  - [AOS](https://michalsnik.github.io/aos/) - Animate On Scroll
-  - [particles.js](https://vincentgarreau.com/particles.js/) - Particle background
-  - [Font Awesome](https://fontawesome.com/) - Icons
-  - [Google Fonts](https://fonts.google.com/) - Typography
+- **HTML5**: セマンティックマークアップとモダンな構造
+- **CSS3**: Flexbox、Grid、アニメーションを使用した高度なスタイリング
+- **JavaScript (ES6+)**: インタラクティブ機能とテーマ管理
+- **外部ライブラリ**:
+  - [AOS](https://michalsnik.github.io/aos/) - スクロール時のアニメーション
+  - [particles.js](https://vincentgarreau.com/particles.js/) - パーティクル背景
+  - [Font Awesome](https://fontawesome.com/) - アイコン
+  - [Google Fonts](https://fonts.google.com/) - タイポグラフィ
 
-## 📁 Project Structure
+## 📁 プロジェクト構造
 
 ```
 learn-html-and-css/
-├── index.html              # Main portfolio page
-├── project-ec.html         # E-commerce project details
-├── project-task.html       # Task management project details
-├── project-dashboard.html  # Dashboard project details
-├── styles.css             # Main stylesheet with all styling
-└── README.md              # Project documentation
+├── index.html              # メインポートフォリオページ
+├── project-ec.html         # Eコマースプロジェクト詳細
+├── project-task.html       # タスク管理プロジェクト詳細
+├── project-dashboard.html  # ダッシュボードプロジェクト詳細
+├── styles.css             # すべてのスタイリングを含むメインスタイルシート
+└── README.md              # プロジェクトドキュメント
 ```
 
-## 🎨 Design Philosophy
+## 🎨 デザイン哲学
 
-This portfolio follows modern web design principles:
+このポートフォリオはモダンなウェブデザインの原則に従っています：
 
-- **Professional Aesthetics**: Clean, minimalist design suitable for professional use
-- **Accessibility**: High contrast ratios and readable typography
-- **Performance**: Optimized animations and efficient CSS
-- **User Experience**: Intuitive navigation and smooth interactions
+- **プロフェッショナル美学**: プロフェッショナルな使用に適したクリーンでミニマルなデザイン
+- **アクセシビリティ**: 高コントラスト比と読みやすいタイポグラフィ
+- **パフォーマンス**: 最適化されたアニメーションと効率的なCSS
+- **ユーザー体験**: 直感的なナビゲーションとスムーズなインタラクション
 
-## 🌙 Dark Mode Implementation
+## 🌙 ダークモード実装
 
-The dark mode feature includes:
-- Persistent theme storage using localStorage
-- Cross-page theme synchronization
-- Optimized color schemes for both light and dark modes
-- Smooth transitions between themes
+ダークモード機能には以下が含まれます：
+- localStorageを使用した永続的なテーマストレージ
+- クロスページテーマ同期
+- ライトモードとダークモードの両方に最適化されたカラースキーム
+- テーマ間のスムーズなトランジション
 
-## 📱 Responsive Design
+## 📱 レスポンシブデザイン
 
-The website is fully responsive with breakpoints for:
-- Desktop (1200px+)
-- Tablet (768px - 1199px)
-- Mobile (320px - 767px)
+ウェブサイトは以下のブレークポイントで完全にレスポンシブです：
+- デスクトップ (1200px以上)
+- タブレット (768px - 1199px)
+- モバイル (320px - 767px)
 
-## 🚀 Getting Started
+## 🚀 はじめに
 
-1. Clone the repository:
+1. リポジトリをクローン:
    ```bash
    git clone https://github.com/crossraidmerry/learn-html-and-css.git
    ```
 
-2. Open `index.html` in your web browser
+2. ウェブブラウザで `index.html` を開く
 
-3. No build process required - it's a static website!
+3. ビルドプロセスは不要 - 静的ウェブサイトです！
 
-## 📄 License
+## 📄 ライセンス
 
-This project is open source and available under the [MIT License](LICENSE).
+このプロジェクトはオープンソースで、[MIT License](LICENSE)の下で利用可能です。
 
-## 👨‍💻 Author
+## 👨‍💻 作者
 
-**Cross** - Professional Web Developer
+**Cross** - プロフェッショナルウェブデベロッパー
 - Email: crossraidmerry@gmail.com
 - GitHub: [@crossraidmerry](https://github.com/crossraidmerry)
 
-## 🤝 Contributing
+## 🤝 コントリビューション
 
-Contributions, issues, and feature requests are welcome! Feel free to check the issues page.
+コントリビューション、イシュー、機能リクエストを歓迎します！イシューページをご確認ください。
 
-## ⭐ Show Your Support
+## ⭐ サポート
 
-Give a ⭐️ if this project helped you!
+このプロジェクトが役に立ったら⭐️をください！
 
 ---
 
-*Built with ❤️ for the developer community*
+*開発者コミュニティのために❤️で構築*
