@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<!-- HTML5の文書タイプ宣言 -->
+<html lang="ja">
+<!-- 日本語のページであることを指定 -->
+<head>
+    <!-- ページのメタ情報を定義するセクション -->
+    <meta charset="UTF-8">
+    <!-- 文字エンコーディングをUTF-8に設定 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- レスポンシブデザインのためのビューポート設定 -->
+    <title>データ可視化ダッシュボード - プロジェクト詳細</title>
+    <!-- ブラウザのタブに表示されるタイトル -->
+    
+    <!-- 外部CSSファイルの読み込み -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- メインのスタイルシート -->
+    
+    <!-- Google Fontsの読み込み -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- 日本語フォント（Noto Sans JP） -->
+    
+    <!-- Font Awesomeの読み込み -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- アイコンフォントライブラリ -->
+    
+    <!-- プロジェクト詳細ページ専用のスタイル -->
+    <style>
+        .project-detail {
+            padding: 0;
+            background: #fafbfc;
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        .project-header {
+            background: linear-gradient(135deg, #1a73e8 0%, #34a853 100%);
+            color: white;
+            padding: 2.5rem 0;
+            text-align: center;
+        }
+        
+        .project-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.8rem;
+            font-weight: 700;
+        }
+        
+        .project-header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            font-weight: 400;
+        }
+        
+        .project-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 6rem;
+        }
+        
+        .project-overview {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .project-info {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .project-info h3 {
+            color: #1a73e8;
+            margin-bottom: 0.8rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        
+        .project-info p {
+            color: #5f6368;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        
+        .project-info ul {
+            color: #5f6368;
+            padding-left: 1.2rem;
+        }
+        
+        .project-info li {
+            margin-bottom: 0.3rem;
+        }
+        
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-top: 0.8rem;
+        }
+        
+        .tech-item {
+            background: linear-gradient(135deg, #e8f0fe, #d2e3fc);
+            color: #1a73e8;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        
+        .project-images {
+            margin: 2rem 0;
+        }
+        
+        .project-images h3 {
+            color: #1a73e8;
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+            font-weight: 600;
+            text-align: center;
+        }
+        
+        .app-screenshots {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .screenshot {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+        }
+        
+        .screenshot:hover {
+            transform: translateY(-3px);
+        }
+        
+        .screenshot img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        
+        .screenshot-caption {
+            padding: 1rem;
+            text-align: center;
+        }
+        
+        .screenshot-caption h4 {
+            color: #1a73e8;
+            margin-bottom: 0.3rem;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+        
+        .screenshot-caption p {
+            color: #5f6368;
+            font-size: 0.9rem;
+        }
+        
+        .features {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            margin: 2rem 0;
+        }
+        
+        .features h3 {
+            color: #1a73e8;
+            margin-bottom: 1.2rem;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+        
+        .feature-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 0.8rem;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.6rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .feature-item i {
+            color: #34a853;
+            font-size: 1rem;
+        }
+        
+        .feature-item span {
+            color: #5f6368;
+            font-size: 0.9rem;
+        }
+        
+        .back-button {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #1a73e8;
+            color: white;
+            padding: 0.8rem 1.2rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(26, 115, 232, 0.3);
+            z-index: 1000;
+        }
+        
+        .back-button:hover {
+            background: #1557b0;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(26, 115, 232, 0.4);
+        }
+        
+        @media (max-width: 768px) {
+            .project-header {
+                padding: 2rem 0;
+            }
+            
+            .project-header h1 {
+                font-size: 2rem;
+            }
+            
+            .project-content {
+                padding: 1.5rem 1rem 5rem;
+            }
+            
+            .project-overview {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .app-screenshots {
+                grid-template-columns: 1fr;
+            }
+            
+            .back-button {
+                bottom: 1rem;
+                right: 1rem;
+                padding: 0.7rem 1rem;
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ========================================
+         プロジェクト詳細ページのメインコンテナ
+         ======================================== -->
+    <div class="project-detail">
+        <!-- ========================================
+             プロジェクトヘッダー - タイトルと説明
+             ======================================== -->
+        <div class="project-header">
+            <div class="container">
+                <h1>データ可視化ダッシュボード</h1>                    <!-- プロジェクトタイトル -->
+                <p>ビジネスデータを可視化するインタラクティブダッシュボード</p>  <!-- プロジェクト説明 -->
+            </div>
+        </div>
+        
+        <!-- ========================================
+             プロジェクトコンテンツのメインエリア
+             ======================================== -->
+        <div class="project-content">
+            <!-- ========================================
+                 プロジェクト概要のグリッドレイアウト
+                 ======================================== -->
+            <div class="project-overview">
+                <!-- 左側：プロジェクト概要と技術スタック -->
+                <div class="project-info">
+                    <h3>プロジェクト概要</h3>        <!-- 概要の見出し -->
+                    <p>複雑なビジネスデータを直感的に理解できるよう、インタラクティブなチャートとレポート機能を提供するダッシュボードです。リアルタイムでのデータ更新と柔軟なフィルタリング機能を実装しました。</p>  <!-- 概要の説明 -->
+                    
+                    <h3>技術スタック</h3>            <!-- 技術スタックの見出し -->
+                    <div class="tech-stack">
+                        <span class="tech-item">D3.js</span>        <!-- D3.jsタグ -->
+                        <span class="tech-item">Python</span>       <!-- Pythonタグ -->
+                        <span class="tech-item">Flask</span>        <!-- Flaskタグ -->
+                        <span class="tech-item">Pandas</span>       <!-- Pandasタグ -->
+                        <span class="tech-item">SQLite</span>       <!-- SQLiteタグ -->
+                        <span class="tech-item">Chart.js</span>     <!-- Chart.jsタグ -->
+                    </div>
+                </div>
+                
+                <!-- 右側：開発期間と担当範囲 -->
+                <div class="project-info">
+                    <h3>開発期間</h3>                <!-- 開発期間の見出し -->
+                    <p>4ヶ月</p>                     <!-- 開発期間 -->
+                    
+                    <h3>担当範囲</h3>                <!-- 担当範囲の見出し -->
+                    <ul>
+                        <li>データ可視化（D3.js）</li>    <!-- 担当項目1 -->
+                        <li>バックエンドAPI開発</li>      <!-- 担当項目2 -->
+                        <li>データ処理・分析</li>          <!-- 担当項目3 -->
+                        <li>データベース設計</li>          <!-- 担当項目4 -->
+                        <li>UI/UXデザイン</li>            <!-- 担当項目5 -->
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="project-images">
+                <h3>アプリケーション画面</h3>
+                <div class="app-screenshots">
+                    <div class="screenshot">
+                        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjI1MCIgdmlld0JveD0iMCAwIDQwMCAyNTAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iMjUwIiBmaWxsPSIjRjVGNUY1Ii8+CjxyZWN0IHg9IjIwIiB5PSIyMCIgd2lkdGg9IjM2MCIgaGVpZ2h0PSI0MCIgZmlsbD0iIzFBNzNFOCIvPgo8dGV4dCB4PSIyMDAiIHk9IjQ1IiBmaWxsPSJ3aGl0ZSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5EYXRhIERhc2hib2FyZDwvdGV4dD4KPHN2ZyB4PSI0MCIgeT0iODAiIHdpZHRoPSIxNTAiIGhlaWdodD0iMTAwIj4KPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjE1MCIgaGVpZ2h0PSIxMDAiIGZpbGw9IndoaXRlIiBzdHJva2U9IiNEOUQ5RDkiIHN0cm9rZS13aWR0aD0iMiIvPgo8dGV4dCB4PSI3NSIgeT0iMjAiIGZpbGw9IiM1RjUzNjgiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxMiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+VG90YWwgU2FsZXM8L3RleHQ+Cjx0ZXh0IHg9Ijc1IiB5PSI0MCIgZmlsbD0iIzFBNzNFOCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iYm9sZCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+JDEyMyw0NTY8L3RleHQ+Cjx0ZXh0IHg9Ijc1IiB5PSI2MCIgZmlsbD0iIzM0QTg1MyIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjEwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4rMTIuNSU8L3RleHQ+Cjx0ZXh0IHg9Ijc1IiB5PSI4MCIgZmlsbD0iIzVGNTM2OCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjEwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5WcyBsYXN0IG1vbnRoPC90ZXh0Pgo8L3N2Zz4KPHN2ZyB4PSIyMTAiIHk9IjgwIiB3aWR0aD0iMTUwIiBoZWlnaHQ9IjEwMCI+CjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIxNTAiIGhlaWdodD0iMTAwIiBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSIjRDlEOUQ5IiBzdHJva2Utd2lkdGg9IjIiLz4KPHRleHQgeD0iNzUiIHk9IjIwIiBmaWxsPSIjNUY1MzY4IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiPk5ldyBVc2VyczwvdGV4dD4KPHRleHQgeD0iNzUiIHk9IjQwIiBmaWxsPSIjMUE3M0U4IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMjQiIGZvbnQtd2VpZ2h0PSJib2xkIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4xLDQ1NzwvdGV4dD4KPHRleHQgeD0iNzUiIHk9IjYwIiBmaWxsPSIjMzRBODUzIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPis4LjIlPC90ZXh0Pgo8dGV4dCB4PSI3NSIgeT0iODAiIGZpbGw9IiM1RjUzNjgiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+VnMgbGFzdCBtb250aDwvdGV4dD4KPC9zdmc+Cjwvc3ZnPgo=" alt="データ可視化ダッシュボード メイン画面">
+                        <div class="screenshot-caption">
+                            <h4>メインダッシュボード</h4>
+                            <p>KPI指標の一覧表示</p>
+                        </div>
+                    </div>
+                    
+                    <div class="screenshot">
+                        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjI1MCIgdmlld0JveD0iMCAwIDQwMCAyNTAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iMjUwIiBmaWxsPSIjRjVGNUY1Ii8+CjxyZWN0IHg9IjIwIiB5PSIyMCIgd2lkdGg9IjM2MCIgaGVpZ2h0PSI0MCIgZmlsbD0iIzM0QTg1MyIvPgo8dGV4dCB4PSIyMDAiIHk9IjQ1IiBmaWxsPSJ3aGl0ZSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5JbnRlcmFjdGl2ZSBDaGFydHM8L3RleHQ+CjxyZWN0IHg9IjQwIiB5PSI4MCIgd2lkdGg9IjMyMCIgaGVpZ2h0PSIxNDAiIGZpbGw9IndoaXRlIiBzdHJva2U9IiNEOUQ5RDkiIHN0cm9rZS13aWR0aD0iMiIvPgo8cGF0aCBkPSJNIDYwIDE4MCBMIDEwMCAxNDAgTCAxNDAgMTYwIEwgMTgwIDEyMCBMIDIyMCAxNDAgTCAyNjAgMTAwIEwgMzAwIDEyMCBMIDM0MCA4MCIgc3Ryb2tlPSIjMUE3M0U4IiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9Im5vbmUiLz4KPGNpcmNsZSBjeD0iNjAiIGN5PSIxODAiIHI9IjQiIGZpbGw9IiMxQTczRTgiLz4KPGNpcmNsZSBjeD0iMTAwIiBjeT0iMTQwIiByPSI0IiBmaWxsPSIjMUE3M0U4Ii8+CjxjaXJjbGUgY3g9IjE0MCIgY3k9IjE2MCIgcj0iNCIgZmlsbD0iIzFBNzNFOCIvPgo8Y2lyY2xlIGN4PSIxODAiIGN5PSIxMjAiIHI9IjQiIGZpbGw9IiMxQTczRTgiLz4KPGNpcmNsZSBjeD0iMjIwIiBjeT0iMTQwIiByPSI0IiBmaWxsPSIjMUE3M0U4Ii8+CjxjaXJjbGUgY3g9IjI2MCIgY3k9IjEwMCIgcj0iNCIgZmlsbD0iIzFBNzNFOCIvPgo8Y2lyY2xlIGN4PSIzMDAiIGN5PSIxMjAiIHI9IjQiIGZpbGw9IiMxQTczRTgiLz4KPGNpcmNsZSBjeD0iMzQwIiBjeT0iODAiIHI9IjQiIGZpbGw9IiMxQTczRTgiLz4KPHRleHQgeD0iNjAiIHk9IjIwMCIgZmlsbD0iIzVGNTM2OCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjEwIj5KYW48L3RleHQ+Cjx0ZXh0IHg9IjEwMCIgeT0iMjAwIiBmaWxsPSIjNUY1MzY4IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTAiPkZlYjwvdGV4dD4KPHRleHQgeD0iMTQwIiB5PSIyMDAiIGZpbGw9IiM1RjUzNjgiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxMCI+TWFyPC90ZXh0Pgo8dGV4dCB4PSIxODAiIHk9IjIwMCIgZmlsbD0iIzVGNTM2OCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjEwIj5BcHI8L3RleHQ+Cjx0ZXh0IHg9IjIyMCIgeT0iMjAwIiBmaWxsPSIjNUY1MzY4IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTAiPk1heTwvdGV4dD4KPHRleHQgeD0iMjYwIiB5PSIyMDAiIGZpbGw9IiM1RjUzNjgiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxMCI+SnVuPC90ZXh0Pgo8dGV4dCB4PSIzMDAiIHk9IjIwMCIgZmlsbD0iIzVGNTM2OCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjEwIj5KdWw8L3RleHQ+Cjx0ZXh0IHg9IjM0MCIgeT0iMjAwIiBmaWxsPSIjNUY1MzY4IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTAiPkF1ZzwvdGV4dD4KPC9zdmc+Cg==" alt="データ可視化ダッシュボード インタラクティブチャート">
+                        <div class="screenshot-caption">
+                            <h4>インタラクティブチャート</h4>
+                            <p>ドリルダウン機能付きグラフ</p>
+                        </div>
+                    </div>
+                    
+                    <div class="screenshot">
+                        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjI1MCIgdmlld0JveD0iMCAwIDQwMCAyNTAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iMjUwIiBmaWxsPSIjRjVGNUY1Ii8+CjxyZWN0IHg9IjIwIiB5PSIyMCIgd2lkdGg9IjM2MCIgaGVpZ2h0PSI0MCIgZmlsbD0iI0ZCRkMwNCIvPgo8dGV4dCB4PSIyMDAiIHk9IjQ1IiBmaWxsPSJ3aGl0ZSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5GaWx0ZXIgQ29udHJvbHM8L3RleHQ+CjxyZWN0IHg9IjQwIiB5PSI4MCIgd2lkdGg9IjMyMCIgaGVpZ2h0PSI0MCIgZmlsbD0id2hpdGUiIHN0cm9rZT0iI0Q5RDlEOSIgc3Ryb2tlLXdpZHRoPSIyIi8+Cjx0ZXh0IHg9IjYwIiB5PSIxMDUiIGZpbGw9IiM1RjUzNjgiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNCI+RGF0ZSBSYW5nZTo8L3RleHQ+Cjx0ZXh0IHg9IjE4MCIgeT0iMTA1IiBmaWxsPSIjMUE3M0U4IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTQiPkphbiAxLCAyMDI0IC0gRGVjIDMxLCAyMDI0PC90ZXh0Pgo8cmVjdCB4PSI0MCIgeT0iMTMwIiB3aWR0aD0iMzIwIiBoZWlnaHQ9IjQwIiBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSIjRDlEOUQ5IiBzdHJva2Utd2lkdGg9IjIiLz4KPHRleHQgeD0iNjAiIHk9IjE1NSIgZmlsbD0iIzVGNTM2OCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0Ij5DYXRhZ29yeTo8L3RleHQ+Cjx0ZXh0IHg9IjE0MCIgeT0iMTU1IiBmaWxsPSIjMUE3M0U4IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTQiPkFsbCBDYXRlZ29yaWVzPC90ZXh0Pgo8cmVjdCB4PSI0MCIgeT0iMTgwIiB3aWR0aD0iMzIwIiBoZWlnaHQ9IjQwIiBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSIjRDlEOUQ5IiBzdHJva2Utd2lkdGg9IjIiLz4KPHRleHQgeD0iNjAiIHk9IjIwNSIgZmlsbD0iIzVGNTM2OCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0Ij5SZWdpb246PC90ZXh0Pgo8dGV4dCB4PSIxMjAiIHk9IjIwNSIgZmlsbD0iIzFBNzNFOCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0Ij5Ob3J0aCBBbWVyaWNhPC90ZXh0Pgo8L3N2Zz4K" alt="データ可視化ダッシュボード フィルタリング">
+                        <div class="screenshot-caption">
+                            <h4>フィルタリング機能</h4>
+                            <p>期間・条件での絞り込み</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="features">
+                <h3>主な機能</h3>
+                <div class="feature-list">
+                    <div class="feature-item">
+                        <i class="fas fa-check"></i>
+                        <span>リアルタイムデータ更新</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check"></i>
+                        <span>インタラクティブチャート</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check"></i>
+                        <span>カスタムレポート生成</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check"></i>
+                        <span>データエクスポート機能</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check"></i>
+                        <span>アラート・通知機能</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check"></i>
+                        <span>ユーザー権限管理</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check"></i>
+                        <span>レスポンシブデザイン</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check"></i>
+                        <span>API連携機能</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="project-info">
+                <h3>開発のポイント</h3>
+                <p>このプロジェクトでは、D3.jsを使用した高度なデータ可視化に重点を置きました。複雑なデータセットを直感的に理解できるよう、インタラクティブなチャートとドリルダウン機能を実装しました。</p>
+                
+                <p>PythonのPandasライブラリを活用してデータの前処理と分析を行い、Flaskで構築したAPIを通じてフロントエンドにデータを提供。リアルタイムでのデータ更新により、最新の情報を常に反映できる仕組みを構築しました。</p>
+                
+                <h3>技術的な挑戦</h3>
+                <ul>
+                    <li>大量データの効率的な可視化</li>
+                    <li>リアルタイムデータ更新の最適化</li>
+                    <li>複雑なチャートのパフォーマンス改善</li>
+                    <li>モバイル対応のレスポンシブデザイン</li>
+                </ul>
+                
+                <h3>使用したデータ可視化技術</h3>
+                <ul>
+                    <li>D3.js - カスタムチャートの作成</li>
+                    <li>Chart.js - 標準的なグラフ表示</li>
+                    <li>SVG - ベクターグラフィックス</li>
+                    <li>Canvas - 高パフォーマンス描画</li>
+                </ul>
+                
+                <h3>今後の改善予定</h3>
+                <ul>
+                    <li>AI による自動インサイト生成</li>
+                    <li>予測分析機能の追加</li>
+                    <li>より多くのデータソース連携</li>
+                    <li>モバイルアプリ版の開発</li>
+                </ul>
+            </div>
+        </div>
+        
+        <a href="index.html" class="back-button">
+            <i class="fas fa-arrow-left"></i>
+            ポートフォリオに戻る
+        </a>
+    </div>
+
+    <!-- ========================================
+         テーマ切り替え機能（ライト/ダークモード）
+         ======================================== -->
+    <script>
+        // ページ読み込み時に保存されたテーマを適用
+        function applySavedTheme() {
+            const savedTheme = localStorage.getItem('theme');         // 保存されたテーマを取得
+            const body = document.body;                               // body要素を取得
+            
+            if (savedTheme === 'dark') {                             // ダークモードが保存されている場合
+                body.classList.add('dark-theme');                    // dark-themeクラスを追加
+            } else {                                                 // ライトモードの場合
+                body.classList.remove('dark-theme');                 // dark-themeクラスを削除
+            }
+        }
+
+        // ページ読み込み時に保存されたテーマを適用
+        document.addEventListener('DOMContentLoaded', applySavedTheme);
+    </script>
+</body>
+</html>

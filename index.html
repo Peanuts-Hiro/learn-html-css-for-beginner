@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ポートフォリオ - 若手エンジニア</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+</head>
+<body>
+    <!-- ========================================
+         ローディング画面 - ページ読み込み時の表示
+         ======================================== -->
+    <div class="loading" id="loading">
+        <div class="loader"></div>
+        <!-- ローディングアニメーション -->
+    </div>
+
+    <!-- ========================================
+         スクロール進行バー - ページの読み込み進捗を表示
+         ======================================== -->
+    <div class="scroll-progress" id="scroll-progress"></div>
+
+    <!-- ========================================
+         パーティクル背景 - 動的な背景エフェクト
+         ======================================== -->
+    <div id="particles-js"></div>
+    <!-- particles.jsライブラリで動く背景を作成 -->
+
+    <!-- ========================================
+         カスタムカーソル - 現在は無効化
+         ======================================== -->
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-follower" id="cursor-follower"></div>
+
+    <!-- ========================================
+         ナビゲーション - ページ上部のメニューバー
+         ======================================== -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <!-- ロゴ部分 -->
+            <div class="nav-logo">
+                <a href="#home" class="logo-text">
+                    <span class="logo-icon">⚡</span>
+                    Portfolio
+                </a>
+            </div>
+            
+            <!-- メインメニュー -->
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#home" class="nav-link">
+                        <i class="fas fa-home"></i>
+                        <span>ホーム</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#about" class="nav-link">
+                        <i class="fas fa-user"></i>
+                        <span>自己紹介</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#skills" class="nav-link">
+                        <i class="fas fa-code"></i>
+                        <span>スキル</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#projects" class="nav-link">
+                        <i class="fas fa-briefcase"></i>
+                        <span>プロジェクト</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#contact" class="nav-link">
+                        <i class="fas fa-envelope"></i>
+                        <span>お問い合わせ</span>
+                    </a>
+                </li>
+            </ul>
+            
+            <!-- テーマ切り替えボタン -->
+            <div class="theme-switcher">
+                <button id="theme-toggle" class="theme-btn">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+            
+            <!-- ハンバーガーメニュー（モバイル用） -->
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========================================
+         ヒーローセクション - メインの紹介部分
+         ======================================== -->
+    <section id="home" class="hero">
+        <div class="hero-bg-animation"></div>
+        <!-- 背景アニメーション -->
+        <div class="hero-container">
+            <!-- 左側のコンテンツ -->
+            <div class="hero-content" data-aos="fade-right" data-aos-duration="1000">
+                <!-- ウェルカムバッジ -->
+                <div class="hero-badge">
+                    <i class="fas fa-rocket"></i>
+                    <span>Welcome to my Portfolio</span>
+                </div>
+                
+                <!-- メインタイトル -->
+                <h1 class="hero-title">
+                    <span class="typing-text">こんにちは、私は</span>
+                    <span class="highlight typing-text-2">田中 太郎</span>
+                    <span class="typing-text-3">です</span>
+                </h1>
+                
+                <!-- 自己紹介文 -->
+                <p class="hero-description">
+                    フロントエンド・バックエンド開発に携わるエンジニアです。
+                    React、Node.js、Pythonを中心としたWebアプリケーション開発を行っています。
+                    ユーザー体験を重視した設計と、保守性の高いコードを心がけています。
+                </p>
+                
+                <!-- 統計情報 -->
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="15">0</div>
+                        <div class="stat-label">プロジェクト</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="2">0</div>
+                        <div class="stat-label">年の経験</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="5">0</div>
+                        <div class="stat-label">技術スタック</div>
+                    </div>
+                </div>
+                
+                <!-- アクションボタン -->
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn btn-primary">
+                        <span>プロジェクトを見る</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                    <a href="#contact" class="btn btn-secondary">
+                        <span>お問い合わせ</span>
+                        <i class="fas fa-paper-plane"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- 右側のプロフィールカード -->
+            <div class="hero-image" data-aos="fade-left" data-aos-duration="1000">
+                <div class="profile-card">
+                    <div class="profile-image">
+                        <div class="profile-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                    </div>
+                    <h3>田中 太郎</h3>
+                    <p>Full Stack Developer</p>
+                    <div class="profile-skills">
+                        <span class="skill-tag">React</span>
+                        <span class="skill-tag">Node.js</span>
+                        <span class="skill-tag">Python</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- スクロールインジケーター -->
+        <div class="scroll-indicator">
+            <div class="scroll-arrow">
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         自己紹介セクション - エンジニアの経歴と特徴を紹介
+         ======================================== -->
+    <section id="about" class="about">
+        <!-- セクション全体のコンテナ -->
+        <div class="container">
+            <!-- セクションタイトル（AOSアニメーション付き） -->
+            <h2 class="section-title" data-aos="fade-up">自己紹介</h2>
+            
+            <!-- 自己紹介のメインコンテンツ -->
+            <div class="about-content">
+                <!-- 左側：テキストコンテンツ -->
+                <div class="about-text" data-aos="fade-right" data-aos-delay="200">
+                    <!-- バッジ：セクションの識別 -->
+                    <div class="about-badge">
+                        <i class="fas fa-star"></i>  <!-- 星アイコン -->
+                        <span>About Me</span>        <!-- バッジテキスト -->
+                    </div>
+                    
+                    <!-- メインタイトル -->
+                    <h3>エンジニアとしての歩み</h3>
+                    
+                    <!-- 自己紹介の本文1 -->
+                    <p>
+                        大学で情報工学を専攻し、卒業後はWeb開発の世界に飛び込みました。
+                        現在は主にReactとNode.jsを使ったフルスタック開発に従事しています。
+                        コードの品質とユーザビリティを重視し、継続的な改善を心がけています。
+                    </p>
+                    
+                    <!-- 自己紹介の本文2 -->
+                    <p>
+                        チーム開発では、コードレビューや技術的な議論を積極的に行い、
+                        プロジェクトの成功に貢献することを目指しています。
+                        新しい技術の学習も怠らず、常にスキルアップを図っています。
+                    </p>
+                    
+                    <!-- 特徴・スキルの一覧 -->
+                    <div class="about-features">
+                        <!-- 特徴1：コード品質 -->
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-code"></i>  <!-- コードアイコン -->
+                            </div>
+                            <div class="feature-content">
+                                <h4>コード品質</h4>          <!-- 特徴のタイトル -->
+                                <p>読みやすく保守性の高いコードを書く</p>  <!-- 特徴の説明 -->
+                            </div>
+                        </div>
+                        
+                        <!-- 特徴2：チーム開発 -->
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-users"></i>  <!-- ユーザーアイコン -->
+                            </div>
+                            <div class="feature-content">
+                                <h4>チーム開発</h4>          <!-- 特徴のタイトル -->
+                                <p>アジャイル開発での協調性を重視</p>      <!-- 特徴の説明 -->
+                            </div>
+                        </div>
+                        
+                        <!-- 特徴3：継続学習 -->
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-graduation-cap"></i>  <!-- 卒業帽アイコン -->
+                            </div>
+                            <div class="feature-content">
+                                <h4>継続学習</h4>            <!-- 特徴のタイトル -->
+                                <p>新しい技術やフレームワークを積極的に学習</p>  <!-- 特徴の説明 -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 右側：アニメーション付きのコード表示 -->
+                <div class="about-image" data-aos="fade-left" data-aos-delay="400">
+                    <div class="image-container">
+                        <!-- コードアニメーションのコンテナ -->
+                        <div class="image-placeholder">
+                            <!-- タイピングアニメーション付きのコード表示 -->
+                            <div class="code-animation">
+                                <!-- コード行1：変数宣言 -->
+                                <div class="code-line">
+                                    <span class="code-keyword">const</span>      <!-- JavaScriptのキーワード -->
+                                    <span class="code-variable">engineer</span>  <!-- 変数名 -->
+                                    <span class="code-operator">=</span>         <!-- 代入演算子 -->
+                                    <span class="code-string">'Tanaka Taro'</span>  <!-- 文字列リテラル -->
+                                </div>
+                                
+                                <!-- コード行2：関数宣言開始 -->
+                                <div class="code-line">
+                                    <span class="code-keyword">function</span>   <!-- 関数キーワード -->
+                                    <span class="code-function">buildWebApp</span>  <!-- 関数名 -->
+                                    <span class="code-bracket">()</span>         <!-- 引数括弧 -->
+                                    <span class="code-bracket">{</span>          <!-- 開始括弧 -->
+                                </div>
+                                
+                                <!-- コード行3：return文 -->
+                                <div class="code-line">
+                                    <span class="code-return">return</span>      <!-- returnキーワード -->
+                                    <span class="code-string">'scalable solutions'</span>  <!-- 戻り値 -->
+                                </div>
+                                
+                                <!-- コード行4：関数終了 -->
+                                <div class="code-line">
+                                    <span class="code-bracket">}</span>          <!-- 終了括弧 -->
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 浮遊するエンジニア関連の絵文字 -->
+                        <div class="floating-elements">
+                            <div class="floating-element element-1">💻</div>  <!-- パソコン -->
+                            <div class="floating-element element-2">🔧</div>  <!-- ツール -->
+                            <div class="floating-element element-3">📱</div>  <!-- スマートフォン -->
+                            <div class="floating-element element-4">⚙️</div>  <!-- ギア -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         スキルセクション - 技術スキルをタブ形式で表示
+         ======================================== -->
+    <section id="skills" class="skills">
+        <!-- セクション全体のコンテナ -->
+        <div class="container">
+            <!-- セクションタイトル（AOSアニメーション付き） -->
+            <h2 class="section-title" data-aos="fade-up">スキル</h2>
+            
+            <!-- スキルカテゴリのタブボタン -->
+            <div class="skills-tabs" data-aos="fade-up" data-aos-delay="200">
+                <!-- フロントエンドタブ（初期状態でアクティブ） -->
+                <button class="tab-btn active" data-tab="frontend">
+                    <i class="fas fa-laptop-code"></i>  <!-- ラップトップアイコン -->
+                    <span>フロントエンド</span>          <!-- タブテキスト -->
+                </button>
+                
+                <!-- バックエンドタブ -->
+                <button class="tab-btn" data-tab="backend">
+                    <i class="fas fa-server"></i>      <!-- サーバーアイコン -->
+                    <span>バックエンド</span>            <!-- タブテキスト -->
+                </button>
+                
+                <!-- ツール・その他タブ -->
+                <button class="tab-btn" data-tab="tools">
+                    <i class="fas fa-tools"></i>       <!-- ツールアイコン -->
+                    <span>ツール・その他</span>          <!-- タブテキスト -->
+                </button>
+            </div>
+            
+            <!-- スキルコンテンツの表示エリア -->
+            <div class="skills-content">
+                <!-- フロントエンドスキル（初期状態で表示） -->
+                <div class="tab-content active" id="frontend">
+                    <div class="skills-grid">
+                        <!-- HTML5スキル -->
+                        <div class="skill-item" data-aos="zoom-in" data-aos-delay="100">
+                            <div class="skill-icon">
+                                <i class="fab fa-html5"></i>  <!-- HTML5アイコン -->
+                            </div>
+                            <div class="skill-info">
+                                <h4>HTML5</h4>                <!-- スキル名 -->
+                                <div class="skill-bar">      <!-- スキルバーのコンテナ -->
+                                    <div class="skill-progress" data-width="95"></div>  <!-- 進捗バー（95%） -->
+                                </div>
+                                <span class="skill-percentage">95%</span>  <!-- パーセンテージ表示 -->
+                            </div>
+                        </div>
+                        
+                        <!-- CSS3スキル -->
+                        <div class="skill-item" data-aos="zoom-in" data-aos-delay="200">
+                            <div class="skill-icon">
+                                <i class="fab fa-css3-alt"></i>  <!-- CSS3アイコン -->
+                            </div>
+                            <div class="skill-info">
+                                <h4>CSS3</h4>                   <!-- スキル名 -->
+                                <div class="skill-bar">         <!-- スキルバーのコンテナ -->
+                                    <div class="skill-progress" data-width="90"></div>  <!-- 進捗バー（90%） -->
+                                </div>
+                                <span class="skill-percentage">90%</span>  <!-- パーセンテージ表示 -->
+                            </div>
+                        </div>
+                        
+                        <!-- JavaScriptスキル -->
+                        <div class="skill-item" data-aos="zoom-in" data-aos-delay="300">
+                            <div class="skill-icon">
+                                <i class="fab fa-js"></i>       <!-- JavaScriptアイコン -->
+                            </div>
+                            <div class="skill-info">
+                                <h4>JavaScript</h4>            <!-- スキル名 -->
+                                <div class="skill-bar">        <!-- スキルバーのコンテナ -->
+                                    <div class="skill-progress" data-width="85"></div>  <!-- 進捗バー（85%） -->
+                                </div>
+                                <span class="skill-percentage">85%</span>  <!-- パーセンテージ表示 -->
+                            </div>
+                        </div>
+                        
+                        <!-- Reactスキル -->
+                        <div class="skill-item" data-aos="zoom-in" data-aos-delay="400">
+                            <div class="skill-icon">
+                                <i class="fab fa-react"></i>    <!-- Reactアイコン -->
+                            </div>
+                            <div class="skill-info">
+                                <h4>React</h4>                 <!-- スキル名 -->
+                                <div class="skill-bar">        <!-- スキルバーのコンテナ -->
+                                    <div class="skill-progress" data-width="80"></div>  <!-- 進捗バー（80%） -->
+                                </div>
+                                <span class="skill-percentage">80%</span>  <!-- パーセンテージ表示 -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- バックエンドスキル -->
+                <div class="tab-content" id="backend">
+                    <div class="skills-grid">
+                        <!-- Node.jsスキル -->
+                        <div class="skill-item" data-aos="zoom-in" data-aos-delay="100">
+                            <div class="skill-icon">
+                                <i class="fab fa-node-js"></i>  <!-- Node.jsアイコン -->
+                            </div>
+                            <div class="skill-info">
+                                <h4>Node.js</h4>               <!-- スキル名 -->
+                                <div class="skill-bar">        <!-- スキルバーのコンテナ -->
+                                    <div class="skill-progress" data-width="75"></div>  <!-- 進捗バー（75%） -->
+                                </div>
+                                <span class="skill-percentage">75%</span>  <!-- パーセンテージ表示 -->
+                            </div>
+                        </div>
+                        
+                        <!-- Pythonスキル -->
+                        <div class="skill-item" data-aos="zoom-in" data-aos-delay="200">
+                            <div class="skill-icon">
+                                <i class="fab fa-python"></i>   <!-- Pythonアイコン -->
+                            </div>
+                            <div class="skill-info">
+                                <h4>Python</h4>                <!-- スキル名 -->
+                                <div class="skill-bar">        <!-- スキルバーのコンテナ -->
+                                    <div class="skill-progress" data-width="70"></div>  <!-- 進捗バー（70%） -->
+                                </div>
+                                <span class="skill-percentage">70%</span>  <!-- パーセンテージ表示 -->
+                            </div>
+                        </div>
+                        
+                        <!-- MySQLスキル -->
+                        <div class="skill-item" data-aos="zoom-in" data-aos-delay="300">
+                            <div class="skill-icon">
+                                <i class="fas fa-database"></i> <!-- データベースアイコン -->
+                            </div>
+                            <div class="skill-info">
+                                <h4>MySQL</h4>                 <!-- スキル名 -->
+                                <div class="skill-bar">        <!-- スキルバーのコンテナ -->
+                                    <div class="skill-progress" data-width="65"></div>  <!-- 進捗バー（65%） -->
+                                </div>
+                                <span class="skill-percentage">65%</span>  <!-- パーセンテージ表示 -->
+                            </div>
+                        </div>
+                        
+                        <!-- Expressスキル -->
+                        <div class="skill-item" data-aos="zoom-in" data-aos-delay="400">
+                            <div class="skill-icon">
+                                <i class="fas fa-server"></i>   <!-- サーバーアイコン -->
+                            </div>
+                            <div class="skill-info">
+                                <h4>Express</h4>               <!-- スキル名 -->
+                                <div class="skill-bar">        <!-- スキルバーのコンテナ -->
+                                    <div class="skill-progress" data-width="70"></div>  <!-- 進捗バー（70%） -->
+                                </div>
+                                <span class="skill-percentage">70%</span>  <!-- パーセンテージ表示 -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- ツール・その他スキル -->
+                <div class="tab-content" id="tools">
+                    <div class="skills-grid">
+                        <!-- Gitスキル -->
+                        <div class="skill-item" data-aos="zoom-in" data-aos-delay="100">
+                            <div class="skill-icon">
+                                <i class="fab fa-git-alt"></i>  <!-- Gitアイコン -->
+                            </div>
+                            <div class="skill-info">
+                                <h4>Git</h4>                   <!-- スキル名 -->
+                                <div class="skill-bar">        <!-- スキルバーのコンテナ -->
+                                    <div class="skill-progress" data-width="85"></div>  <!-- 進捗バー（85%） -->
+                                </div>
+                                <span class="skill-percentage">85%</span>  <!-- パーセンテージ表示 -->
+                            </div>
+                        </div>
+                        
+                        <!-- Dockerスキル -->
+                        <div class="skill-item" data-aos="zoom-in" data-aos-delay="200">
+                            <div class="skill-icon">
+                                <i class="fab fa-docker"></i>   <!-- Dockerアイコン -->
+                            </div>
+                            <div class="skill-info">
+                                <h4>Docker</h4>                <!-- スキル名 -->
+                                <div class="skill-bar">        <!-- スキルバーのコンテナ -->
+                                    <div class="skill-progress" data-width="60"></div>  <!-- 進捗バー（60%） -->
+                                </div>
+                                <span class="skill-percentage">60%</span>  <!-- パーセンテージ表示 -->
+                            </div>
+                        </div>
+                        
+                        <!-- AWSスキル -->
+                        <div class="skill-item" data-aos="zoom-in" data-aos-delay="300">
+                            <div class="skill-icon">
+                                <i class="fab fa-aws"></i>      <!-- AWSアイコン -->
+                            </div>
+                            <div class="skill-info">
+                                <h4>AWS</h4>                   <!-- スキル名 -->
+                                <div class="skill-bar">        <!-- スキルバーのコンテナ -->
+                                    <div class="skill-progress" data-width="55"></div>  <!-- 進捗バー（55%） -->
+                                </div>
+                                <span class="skill-percentage">55%</span>  <!-- パーセンテージ表示 -->
+                            </div>
+                        </div>
+                        
+                        <!-- レスポンシブデザインスキル -->
+                        <div class="skill-item" data-aos="zoom-in" data-aos-delay="400">
+                            <div class="skill-icon">
+                                <i class="fas fa-mobile-alt"></i>  <!-- モバイルアイコン -->
+                            </div>
+                            <div class="skill-info">
+                                <h4>レスポンシブ</h4>          <!-- スキル名 -->
+                                <div class="skill-bar">        <!-- スキルバーのコンテナ -->
+                                    <div class="skill-progress" data-width="90"></div>  <!-- 進捗バー（90%） -->
+                                </div>
+                                <span class="skill-percentage">90%</span>  <!-- パーセンテージ表示 -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- プロジェクトセクション -->
+    <section id="projects" class="projects">
+        <div class="container">
+            <h2 class="section-title">プロジェクト</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-image">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <div class="project-content">
+                        <h3>ECサイト</h3>
+                        <p>ReactとNode.jsを使用したフルスタックECサイトの開発。商品管理、カート機能、決済システムを実装。</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">React</span>
+                            <span class="tech-tag">Node.js</span>
+                            <span class="tech-tag">MongoDB</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="project-ec.html" class="project-link">
+                                <i class="fas fa-info-circle"></i> 詳細を見る
+                            </a>
+                            <a href="#" class="project-link">
+                                <i class="fab fa-github"></i> GitHub
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <div class="project-content">
+                        <h3>タスク管理アプリ</h3>
+                        <p>チーム向けのタスク管理アプリケーション。リアルタイム更新機能、プロジェクト管理、進捗可視化を実装。</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Vue.js</span>
+                            <span class="tech-tag">Express</span>
+                            <span class="tech-tag">Socket.io</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="project-task.html" class="project-link">
+                                <i class="fas fa-info-circle"></i> 詳細を見る
+                            </a>
+                            <a href="#" class="project-link">
+                                <i class="fab fa-github"></i> GitHub
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="project-content">
+                        <h3>データ可視化ダッシュボード</h3>
+                        <p>ビジネスデータを可視化するダッシュボード。インタラクティブなチャート、レポート機能、データ分析を実装。</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">D3.js</span>
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">Flask</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="project-dashboard.html" class="project-link">
+                                <i class="fas fa-info-circle"></i> 詳細を見る
+                            </a>
+                            <a href="#" class="project-link">
+                                <i class="fab fa-github"></i> GitHub
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- お問い合わせセクション -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">お問い合わせ</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>お気軽にお声がけください</h3>
+                    <p>新しいプロジェクトやコラボレーションの機会をお待ちしています。お仕事のご相談も承っております。</p>
+                    <div class="contact-items">
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>tanaka.taro@example.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+81 90-1234-5678</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>東京都渋谷区</span>
+                        </div>
+                    </div>
+                    <div class="social-links">
+                        <a href="#" class="social-link">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                    </div>
+                </div>
+                <form class="contact-form">
+                    <div class="form-group">
+                        <input type="text" id="name" name="name" placeholder="お名前" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email" name="email" placeholder="メールアドレス" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="subject" name="subject" placeholder="件名" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="message" name="message" placeholder="メッセージ" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">送信</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- フッター -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 田中 太郎. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- ========================================
+         外部JavaScriptライブラリの読み込み
+         ======================================== -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <!-- パーティクル背景エフェクトのライブラリ -->
+    
+    <script>
+        // ========================================
+        // AOS（Animate On Scroll）の初期化
+        // ========================================
+        AOS.init({
+            duration: 1000,    // アニメーションの継続時間（ミリ秒）
+            once: true,        // 一度だけアニメーションを実行
+            offset: 100        // アニメーション開始のオフセット（ピクセル）
+        });
+
+        // ========================================
+        // パーティクル背景の初期化
+        // ========================================
+        particlesJS('particles-js', {
+            particles: {
+                number: { value: 80, density: { enable: true, value_area: 800 } },  // パーティクルの数と密度
+                color: { value: '#ffffff' },      // パーティクルの色
+                shape: { type: 'circle' },        // パーティクルの形状
+                opacity: { value: 0.5, random: false },  // 透明度
+                size: { value: 3, random: true }, // サイズ
+                line_linked: { enable: true, distance: 150, color: '#ffffff', opacity: 0.4, width: 1 },  // パーティクル間の線
+                move: { enable: true, speed: 6, direction: 'none', random: false, straight: false, out_mode: 'out', bounce: false }  // 動きの設定
+            },
+            interactivity: {
+                detect_on: 'canvas',              // インタラクションの検出範囲
+                events: { onhover: { enable: true, mode: 'repulse' }, onclick: { enable: true, mode: 'push' }, resize: true },  // マウスイベント
+                modes: { grab: { distance: 400, line_linked: { opacity: 1 } }, bubble: { distance: 400, size: 40, duration: 2, opacity: 8, speed: 3 }, repulse: { distance: 200, duration: 0.4 }, push: { particles_nb: 4 }, remove: { particles_nb: 2 } }  // インタラクションモード
+            },
+            retina_detect: true                   // 高解像度ディスプレイ対応
+        });
+
+        // ========================================
+        // テーマ切り替え機能（ライト/ダークモード）
+        // ========================================
+        const themeToggle = document.getElementById('theme-toggle');  // テーマ切り替えボタンを取得
+        const body = document.body;                                   // body要素を取得
+
+        // ページ読み込み時に保存されたテーマを適用
+        function applySavedTheme() {
+            const savedTheme = localStorage.getItem('theme');         // 保存されたテーマを取得
+            if (savedTheme === 'dark') {                             // ダークモードが保存されている場合
+                body.classList.add('dark-theme');                    // dark-themeクラスを追加
+                const icon = themeToggle.querySelector('i');         // アイコン要素を取得
+                icon.className = 'fas fa-sun';                       // 太陽アイコンに変更
+            } else {                                                 // ライトモードの場合
+                body.classList.remove('dark-theme');                 // dark-themeクラスを削除
+                const icon = themeToggle.querySelector('i');         // アイコン要素を取得
+                icon.className = 'fas fa-moon';                      // 月アイコンに変更
+            }
+        }
+
+        // ページ読み込み時に保存されたテーマを適用
+        applySavedTheme();
+
+        // テーマ切り替えボタンのクリックイベント
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-theme');                     // dark-themeクラスを切り替え
+            const icon = themeToggle.querySelector('i');             // アイコン要素を取得
+            
+            // 現在のテーマ状態をlocalStorageに保存
+            if (body.classList.contains('dark-theme')) {
+                localStorage.setItem('theme', 'dark');               // ダークモードを保存
+                icon.className = 'fas fa-sun';                       // 太陽アイコンに変更
+            } else {
+                localStorage.setItem('theme', 'light');              // ライトモードを保存
+                icon.className = 'fas fa-moon';                      // 月アイコンに変更
+            }
+        });
+
+        // ハンバーガーメニューのトグル
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // スムーススクロール
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // ナビゲーションのアクティブ状態
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // スキルタブ切り替え
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const targetTab = btn.getAttribute('data-tab');
+                
+                tabBtns.forEach(b => b.classList.remove('active'));
+                tabContents.forEach(c => c.classList.remove('active'));
+                
+                btn.classList.add('active');
+                document.getElementById(targetTab).classList.add('active');
+            });
+        });
+
+        // スキルバーアニメーション
+        const skillBars = document.querySelectorAll('.skill-progress');
+        const observerOptions = {
+            threshold: 0.5,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const skillObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const progressBar = entry.target;
+                    const width = progressBar.getAttribute('data-width');
+                    progressBar.style.width = width + '%';
+                }
+            });
+        }, observerOptions);
+
+        skillBars.forEach(bar => {
+            skillObserver.observe(bar);
+        });
+
+        // カウントアップアニメーション
+        const countUpElements = document.querySelectorAll('.stat-number');
+        const countObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const element = entry.target;
+                    const target = parseInt(element.getAttribute('data-count'));
+                    const duration = 2000;
+                    const increment = target / (duration / 16);
+                    let current = 0;
+
+                    const timer = setInterval(() => {
+                        current += increment;
+                        if (current >= target) {
+                            current = target;
+                            clearInterval(timer);
+                        }
+                        element.textContent = Math.floor(current);
+                    }, 16);
+                }
+            });
+        }, observerOptions);
+
+        countUpElements.forEach(element => {
+            countObserver.observe(element);
+        });
+
+        // タイピングアニメーション
+        function typeWriter(element, text, speed = 100) {
+            let i = 0;
+            element.innerHTML = '';
+            
+            function type() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                }
+            }
+            type();
+        }
+
+        // ヒーローセクションのタイピングアニメーション
+        const typingElements = document.querySelectorAll('.typing-text, .typing-text-2, .typing-text-3');
+        const texts = ['こんにちは、私は', '田中 太郎', 'です'];
+        
+        setTimeout(() => {
+            typingElements.forEach((element, index) => {
+                setTimeout(() => {
+                    typeWriter(element, texts[index], 150);
+                }, index * 1000);
+            });
+        }, 1000);
+
+        // パララックス効果
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallaxElements = document.querySelectorAll('.hero-bg-animation');
+            
+            parallaxElements.forEach(element => {
+                const speed = 0.5;
+                element.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+        });
+
+        // ローディング画面
+        window.addEventListener('load', () => {
+            const loading = document.getElementById('loading');
+            setTimeout(() => {
+                loading.classList.add('hidden');
+            }, 1500);
+        });
+
+        // スクロール進行バー
+        window.addEventListener('scroll', () => {
+            const scrollProgress = document.getElementById('scroll-progress');
+            const scrollTop = window.pageYOffset;
+            const docHeight = document.body.scrollHeight - window.innerHeight;
+            const scrollPercent = (scrollTop / docHeight) * 100;
+            scrollProgress.style.width = scrollPercent + '%';
+        });
+
+        // カスタムカーソル機能を無効化（デフォルトカーソルを使用）
+
+        // プロジェクトカードのホバー効果
+        const projectCards = document.querySelectorAll('.project-card');
+        projectCards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-10px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+
+        // ナビゲーションバーのスクロール効果
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<!-- HTML5の文書タイプ宣言 -->
+<html lang="ja">
+<!-- 日本語のページであることを指定 -->
+<head>
+    <!-- ページのメタ情報を定義するセクション -->
+    <meta charset="UTF-8">
+    <!-- 文字エンコーディングをUTF-8に設定 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- レスポンシブデザインのためのビューポート設定 -->
+    <title>ECサイト - プロジェクト詳細</title>
+    <!-- ブラウザのタブに表示されるタイトル -->
+    
+    <!-- 外部CSSファイルの読み込み -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- メインのスタイルシート -->
+    
+    <!-- Google Fontsの読み込み -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- 日本語フォント（Noto Sans JP） -->
+    
+    <!-- Font Awesomeの読み込み -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- アイコンフォントライブラリ -->
+    
+    <!-- プロジェクト詳細ページ専用のスタイル -->
+    <style>
+        /* ========================================
+           プロジェクト詳細ページのメインコンテナ
+           ======================================== */
+        .project-detail {
+            padding: 0;                    /* デフォルトのパディングを削除 */
+            background: #fafbfc;           /* ライトグレーの背景色 */
+            min-height: 100vh;             /* 最小高さを画面全体に設定 */
+            position: relative;            /* 子要素の絶対配置の基準点 */
+        }
+        
+        /* ========================================
+           プロジェクトヘッダー - タイトルと説明
+           ======================================== */
+        .project-header {
+            background: linear-gradient(135deg, #1a73e8 0%, #34a853 100%);  /* 青から緑のグラデーション */
+            color: white;                  /* テキスト色を白に設定 */
+            padding: 2.5rem 0;            /* 上下のパディング */
+            text-align: center;           /* テキストを中央揃え */
+        }
+        
+        /* プロジェクトタイトル */
+        .project-header h1 {
+            font-size: 2.5rem;            /* 大きなフォントサイズ */
+            margin-bottom: 0.8rem;        /* 下のマージン */
+            font-weight: 700;             /* 太字 */
+        }
+        
+        /* プロジェクト説明文 */
+        .project-header p {
+            font-size: 1.1rem;            /* 中程度のフォントサイズ */
+            opacity: 0.9;                 /* 少し透明にして視覚的階層を作成 */
+            font-weight: 400;             /* 通常の太さ */
+        }
+        
+        /* ========================================
+           プロジェクトコンテンツのメインエリア
+           ======================================== */
+        .project-content {
+            max-width: 1400px;            /* 最大幅を制限 */
+            margin: 0 auto;               /* 中央揃え */
+            padding: 2rem 1.5rem 6rem;    /* 上下左右のパディング（下は戻るボタン用に余裕） */
+        }
+        
+        /* ========================================
+           プロジェクト概要のグリッドレイアウト
+           ======================================== */
+        .project-overview {
+            display: grid;                /* グリッドレイアウトを使用 */
+            grid-template-columns: 1fr 1fr;  /* 2列の等幅グリッド */
+            gap: 2rem;                    /* グリッド間の間隔 */
+            margin: 2rem 0;               /* 上下のマージン */
+        }
+        
+        /* ========================================
+           プロジェクト情報カード
+           ======================================== */
+        .project-info {
+            background: white;            /* 白い背景 */
+            padding: 1.5rem;              /* 内側の余白 */
+            border-radius: 12px;          /* 角を丸く */
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);  /* 影の効果 */
+        }
+        
+        /* プロジェクト情報の見出し */
+        .project-info h3 {
+            color: #1a73e8;               /* Google Blue */
+            margin-bottom: 0.8rem;        /* 下のマージン */
+            font-size: 1.2rem;            /* フォントサイズ */
+            font-weight: 600;             /* 中太字 */
+        }
+        
+        /* プロジェクト情報の段落 */
+        .project-info p {
+            color: #5f6368;               /* グレーテキスト */
+            line-height: 1.6;             /* 行間 */
+            margin-bottom: 1rem;          /* 下のマージン */
+        }
+        
+        /* プロジェクト情報のリスト */
+        .project-info ul {
+            color: #5f6368;               /* グレーテキスト */
+            padding-left: 1.2rem;         /* 左のパディング（インデント） */
+        }
+        
+        /* プロジェクト情報のリストアイテム */
+        .project-info li {
+            margin-bottom: 0.3rem;        /* 下のマージン */
+        }
+        
+        /* ========================================
+           技術スタックのタグ表示
+           ======================================== */
+        .tech-stack {
+            display: flex;                /* フレックスボックスレイアウト */
+            flex-wrap: wrap;              /* 折り返しを許可 */
+            gap: 0.4rem;                  /* タグ間の間隔 */
+            margin-top: 0.8rem;           /* 上のマージン */
+        }
+        
+        /* 技術タグの個別スタイル */
+        .tech-item {
+            background: linear-gradient(135deg, #e8f0fe, #d2e3fc);  /* 青のグラデーション背景 */
+            color: #1a73e8;               /* 青いテキスト */
+            padding: 0.3rem 0.8rem;       /* 内側の余白 */
+            border-radius: 15px;          /* 角を丸く */
+            font-size: 0.85rem;           /* 小さめのフォント */
+            font-weight: 500;             /* 中太字 */
+        }
+        
+        /* ========================================
+           プロジェクト画像セクション
+           ======================================== */
+        .project-images {
+            margin: 2rem 0;               /* 上下のマージン */
+        }
+        
+        /* プロジェクト画像の見出し */
+        .project-images h3 {
+            color: #1a73e8;               /* Google Blue */
+            margin-bottom: 1.5rem;        /* 下のマージン */
+            font-size: 1.3rem;            /* フォントサイズ */
+            font-weight: 600;             /* 中太字 */
+            text-align: center;           /* 中央揃え */
+        }
+        
+        /* ========================================
+           アプリケーションスクリーンショットのグリッド
+           ======================================== */
+        .app-screenshots {
+            display: grid;                /* グリッドレイアウト */
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));  /* レスポンシブグリッド */
+            gap: 1.5rem;                  /* グリッド間の間隔 */
+        }
+        
+        /* ========================================
+           個別のスクリーンショットカード
+           ======================================== */
+        .screenshot {
+            background: white;            /* 白い背景 */
+            border-radius: 12px;          /* 角を丸く */
+            overflow: hidden;             /* はみ出しを隠す */
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);  /* 影の効果 */
+            transition: transform 0.3s ease;  /* ホバー時のアニメーション */
+        }
+        
+        /* スクリーンショットのホバー効果 */
+        .screenshot:hover {
+            transform: translateY(-3px);  /* 上に3px移動 */
+        }
+        
+        /* スクリーンショット画像 */
+        .screenshot img {
+            width: 100%;                  /* 幅を100%に */
+            height: 250px;                /* 高さを固定 */
+            object-fit: cover;            /* アスペクト比を保持してトリミング */
+        }
+        
+        /* ========================================
+           スクリーンショットのキャプション
+           ======================================== */
+        .screenshot-caption {
+            padding: 1rem;                /* 内側の余白 */
+            text-align: center;           /* 中央揃え */
+        }
+        
+        /* キャプションの見出し */
+        .screenshot-caption h4 {
+            color: #1a73e8;               /* Google Blue */
+            margin-bottom: 0.3rem;        /* 下のマージン */
+            font-size: 1rem;              /* フォントサイズ */
+            font-weight: 600;             /* 中太字 */
+        }
+        
+        /* キャプションの説明文 */
+        .screenshot-caption p {
+            color: #5f6368;               /* グレーテキスト */
+            font-size: 0.9rem;            /* 小さめのフォント */
+        }
+        
+        /* ========================================
+           機能一覧セクション
+           ======================================== */
+        .features {
+            background: white;            /* 白い背景 */
+            padding: 1.5rem;              /* 内側の余白 */
+            border-radius: 12px;          /* 角を丸く */
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);  /* 影の効果 */
+            margin: 2rem 0;               /* 上下のマージン */
+        }
+        
+        /* 機能セクションの見出し */
+        .features h3 {
+            color: #1a73e8;               /* Google Blue */
+            margin-bottom: 1.2rem;        /* 下のマージン */
+            font-size: 1.3rem;            /* フォントサイズ */
+            font-weight: 600;             /* 中太字 */
+        }
+        
+        /* ========================================
+           機能リストのグリッドレイアウト
+           ======================================== */
+        .feature-list {
+            display: grid;                /* グリッドレイアウト */
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));  /* レスポンシブグリッド */
+            gap: 0.8rem;                  /* グリッド間の間隔 */
+        }
+        
+        /* ========================================
+           個別の機能アイテム
+           ======================================== */
+        .feature-item {
+            display: flex;                /* フレックスボックスレイアウト */
+            align-items: center;          /* 縦方向の中央揃え */
+            gap: 0.6rem;                  /* アイコンとテキストの間隔 */
+            padding: 0.6rem;              /* 内側の余白 */
+            background: #f8f9fa;          /* ライトグレーの背景 */
+            border-radius: 8px;           /* 角を丸く */
+        }
+        
+        /* 機能アイテムのアイコン */
+        .feature-item i {
+            color: #34a853;               /* Google Green */
+            font-size: 1rem;              /* アイコンサイズ */
+        }
+        
+        /* 機能アイテムのテキスト */
+        .feature-item span {
+            color: #5f6368;               /* グレーテキスト */
+            font-size: 0.9rem;            /* 小さめのフォント */
+        }
+        
+        /* ========================================
+           戻るボタン（固定位置）
+           ======================================== */
+        .back-button {
+            position: fixed;              /* 固定位置 */
+            bottom: 2rem;                 /* 下から2rem */
+            right: 2rem;                  /* 右から2rem */
+            display: inline-flex;         /* インラインフレックス */
+            align-items: center;          /* 縦方向の中央揃え */
+            gap: 0.5rem;                  /* アイコンとテキストの間隔 */
+            background: #1a73e8;          /* Google Blue */
+            color: white;                 /* 白いテキスト */
+            padding: 0.8rem 1.2rem;       /* 内側の余白 */
+            border-radius: 25px;          /* 角を丸く */
+            text-decoration: none;        /* リンクの下線を削除 */
+            font-weight: 500;             /* 中太字 */
+            font-size: 0.9rem;            /* フォントサイズ */
+            transition: all 0.3s ease;    /* ホバー時のアニメーション */
+            box-shadow: 0 4px 15px rgba(26, 115, 232, 0.3);  /* 影の効果 */
+            z-index: 1000;                /* 他の要素より前面に表示 */
+        }
+        
+        /* 戻るボタンのホバー効果 */
+        .back-button:hover {
+            background: #1557b0;          /* 濃い青に変更 */
+            transform: translateY(-2px);  /* 上に2px移動 */
+            box-shadow: 0 6px 20px rgba(26, 115, 232, 0.4);  /* 影を強化 */
+        }
+        
+        /* ========================================
+           レスポンシブデザイン（タブレット・スマートフォン）
+           ======================================== */
+        @media (max-width: 768px) {
+            /* プロジェクトヘッダーの調整 */
+            .project-header {
+                padding: 2rem 0;          /* パディングを縮小 */
+            }
+            
+            /* プロジェクトタイトルの調整 */
+            .project-header h1 {
+                font-size: 2rem;          /* フォントサイズを縮小 */
+            }
+            
+            /* プロジェクトコンテンツの調整 */
+            .project-content {
+                padding: 1.5rem 1rem 5rem;  /* パディングを調整 */
+            }
+            
+            /* プロジェクト概要を1列に変更 */
+            .project-overview {
+                grid-template-columns: 1fr;  /* 1列のグリッド */
+                gap: 1.5rem;              /* 間隔を調整 */
+            }
+            
+            /* スクリーンショットを1列に変更 */
+            .app-screenshots {
+                grid-template-columns: 1fr;  /* 1列のグリッド */
+            }
+            
+            /* 戻るボタンの調整 */
+            .back-button {
+                bottom: 1rem;             /* 下の位置を調整 */
+                right: 1rem;              /* 右の位置を調整 */
+                padding: 0.7rem 1rem;     /* パディングを調整 */
+                font-size: 0.85rem;       /* フォントサイズを調整 */
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ========================================
+         プロジェクト詳細ページのメインコンテナ
+         ======================================== -->
+    <div class="project-detail">
+        <!-- ========================================
+             プロジェクトヘッダー - タイトルと説明
+             ======================================== -->
+        <div class="project-header">
+            <div class="container">
+                <h1>ECサイト</h1>                    <!-- プロジェクトタイトル -->
+                <p>ReactとNode.jsを使用したフルスタックECサイト</p>  <!-- プロジェクト説明 -->
+            </div>
+        </div>
+        
+        <!-- ========================================
+             プロジェクトコンテンツのメインエリア
+             ======================================== -->
+        <div class="project-content">
+            <!-- ========================================
+                 プロジェクト概要のグリッドレイアウト
+                 ======================================== -->
+            <div class="project-overview">
+                <!-- 左側：プロジェクト概要と技術スタック -->
+                <div class="project-info">
+                    <h3>プロジェクト概要</h3>        <!-- 概要の見出し -->
+                    <p>モダンなWeb技術を使用して開発したECサイトです。ユーザーフレンドリーなインターフェースと堅牢なバックエンドシステムを実装しました。</p>  <!-- 概要の説明 -->
+                    
+                    <h3>技術スタック</h3>            <!-- 技術スタックの見出し -->
+                    <div class="tech-stack">
+                        <span class="tech-item">React</span>      <!-- Reactタグ -->
+                        <span class="tech-item">Node.js</span>    <!-- Node.jsタグ -->
+                        <span class="tech-item">MongoDB</span>    <!-- MongoDBタグ -->
+                        <span class="tech-item">Express</span>    <!-- Expressタグ -->
+                        <span class="tech-item">Stripe</span>     <!-- Stripeタグ -->
+                        <span class="tech-item">JWT</span>        <!-- JWTタグ -->
+                    </div>
+                </div>
+                
+                <!-- 右側：開発期間と担当範囲 -->
+                <div class="project-info">
+                    <h3>開発期間</h3>                <!-- 開発期間の見出し -->
+                    <p>3ヶ月</p>                     <!-- 開発期間 -->
+                    
+                    <h3>担当範囲</h3>                <!-- 担当範囲の見出し -->
+                    <ul>
+                        <li>フロントエンド開発</li>    <!-- 担当項目1 -->
+                        <li>バックエンドAPI設計</li>  <!-- 担当項目2 -->
+                        <li>データベース設計</li>      <!-- 担当項目3 -->
+                        <li>決済システム統合</li>      <!-- 担当項目4 -->
+                        <li>デプロイメント</li>        <!-- 担当項目5 -->
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="project-images">
+                <h3>アプリケーション画面</h3>
+                <div class="app-screenshots">
+                    <div class="screenshot">
+                        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjI1MCIgdmlld0JveD0iMCAwIDQwMCAyNTAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iMjUwIiBmaWxsPSIjRjVGNUY1Ii8+CjxyZWN0IHg9IjIwIiB5PSIyMCIgd2lkdGg9IjM2MCIgaGVpZ2h0PSI0MCIgZmlsbD0iIzFBNzNFOCIvPgo8dGV4dCB4PSIyMDAiIHk9IjQ1IiBmaWxsPSJ3aGl0ZSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5FQyBTaG9wIEhvbWU8L3RleHQ+CjxyZWN0IHg9IjIwIiB5PSI4MCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMjAiIGZpbGw9IndoaXRlIiBzdHJva2U9IiNEOUQ5RDkiIHN0cm9rZS13aWR0aD0iMiIvPgo8cmVjdCB4PSIxNDAiIHk9IjgwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEyMCIgZmlsbD0id2hpdGUiIHN0cm9rZT0iI0Q5RDlEOSIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxyZWN0IHg9IjI2MCIgeT0iODAiIHdpZHRoPSIxMDAiIGhlaWdodD0iMTIwIiBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSIjRDlEOUQ5IiBzdHJva2Utd2lkdGg9IjIiLz4KPHN2ZyB4PSI0MCIgeT0iMTAwIiB3aWR0aD0iNjAiIGhlaWdodD0iNjAiPgo8Y2lyY2xlIGN4PSIzMCIgY3k9IjMwIiByPSIyNSIgZmlsbD0iIzM0QTg1MyIvPgo8dGV4dCB4PSIzMCIgeT0iMzciIGZpbGw9IndoaXRlIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMjQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPvCfkYk8L3RleHQ+Cjwvc3ZnPgo8dGV4dCB4PSI1MCIgeT0iMTgwIiBmaWxsPSIjNUY2MzY4IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTIiPvCfkYkgUHJvZHVjdCAxPC90ZXh0Pgo8dGV4dCB4PSIxNzAiIHk9IjE4MCIgZmlsbD0iIzVGNTM2OCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjEyIj7wn5GJIFByb2R1Y3QgMjwvdGV4dD4KPHRleHQgeD0iMjkwIiB5PSIxODAiIGZpbGw9IiM1RjUzNjgiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxMiI+8J+RiSBQcm9kdWN0IDM8L3RleHQ+Cjwvc3ZnPgo=" alt="ECサイト ホームページ">
+                        <div class="screenshot-caption">
+                            <h4>ホームページ</h4>
+                            <p>商品一覧とカテゴリ表示</p>
+                        </div>
+                    </div>
+                    
+                    <div class="screenshot">
+                        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjI1MCIgdmlld0JveD0iMCAwIDQwMCAyNTAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iMjUwIiBmaWxsPSIjRjVGNUY1Ii8+CjxyZWN0IHg9IjIwIiB5PSIyMCIgd2lkdGg9IjM2MCIgaGVpZ2h0PSI0MCIgZmlsbD0iIzM0QTg1MyIvPgo8dGV4dCB4PSIyMDAiIHk9IjQ1IiBmaWxsPSJ3aGl0ZSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5Vc2VyIERhc2hib2FyZDwvdGV4dD4KPHN2ZyB4PSIxNzAiIHk9IjgwIiB3aWR0aD0iNjAiIGhlaWdodD0iNjAiPgo8Y2lyY2xlIGN4PSIzMCIgY3k9IjMwIiByPSIyNSIgZmlsbD0iIzFBNzNFOCIvPgo8dGV4dCB4PSIzMCIgeT0iMzciIGZpbGw9IndoaXRlIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMjQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPvCfkYk8L3RleHQ+Cjwvc3ZnPgo8cmVjdCB4PSI0MCIgeT0iMTYwIiB3aWR0aD0iMzIwIiBoZWlnaHQ9IjQwIiBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSIjRDlEOUQ5IiBzdHJva2Utd2lkdGg9IjIiLz4KPHRleHQgeD0iNjAiIHk9IjE4NSIgZmlsbD0iIzVGNTM2OCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0Ij5PcmRlciBIaXN0b3J5PC90ZXh0Pgo8cmVjdCB4PSI0MCIgeT0iMjEwIiB3aWR0aD0iMzIwIiBoZWlnaHQ9IjIwIiBmaWxsPSIjRjhGOUZBIi8+Cjx0ZXh0IHg9IjYwIiB5PSIyMjUiIGZpbGw9IiM1RjUzNjgiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxMiI+8J+RiSBQcm9kdWN0IEEgLSBKYW4gMTUsIDIwMjQ8L3RleHQ+Cjwvc3ZnPgo=" alt="ECサイト ユーザーダッシュボード">
+                        <div class="screenshot-caption">
+                            <h4>ユーザーダッシュボード</h4>
+                            <p>注文履歴とアカウント管理</p>
+                        </div>
+                    </div>
+                    
+                    <div class="screenshot">
+                        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjI1MCIgdmlld0JveD0iMCAwIDQwMCAyNTAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iMjUwIiBmaWxsPSIjRjVGNUY1Ii8+CjxyZWN0IHg9IjIwIiB5PSIyMCIgd2lkdGg9IjM2MCIgaGVpZ2h0PSI0MCIgZmlsbD0iI0ZCRkMwNCIvPgo8dGV4dCB4PSIyMDAiIHk9IjQ1IiBmaWxsPSJ3aGl0ZSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5DaGVja291dDwvdGV4dD4KPHN2ZyB4PSIxNzAiIHk9IjgwIiB3aWR0aD0iNjAiIGhlaWdodD0iNjAiPgo8Y2lyY2xlIGN4PSIzMCIgY3k9IjMwIiByPSIyNSIgZmlsbD0iIzM0QTg1MyIvPgo8dGV4dCB4PSIzMCIgeT0iMzciIGZpbGw9IndoaXRlIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMjQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPvCfkYk8L3RleHQ+Cjwvc3ZnPgo8cmVjdCB4PSI0MCIgeT0iMTYwIiB3aWR0aD0iMzIwIiBoZWlnaHQ9IjQwIiBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSIjRDlEOUQ5IiBzdHJva2Utd2lkdGg9IjIiLz4KPHRleHQgeD0iNjAiIHk9IjE4NSIgZmlsbD0iIzVGNTM2OCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0Ij5DcmVkaXQgQ2FyZCAqKioqICoqKio8L3RleHQ+CjxyZWN0IHg9IjQwIiB5PSIyMTAiIHdpZHRoPSIzMjAiIGhlaWdodD0iMjAiIGZpbGw9IiMxQTczRTgiLz4KPHRleHQgeD0iMjAwIiB5PSIyMjUiIGZpbGw9IndoaXRlIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkNvbXBsZXRlIE9yZGVyPC90ZXh0Pgo8L3N2Zz4K" alt="ECサイト 決済画面">
+                        <div class="screenshot-caption">
+                            <h4>決済画面</h4>
+                            <p>Stripeを使用した安全な決済処理</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="features">
+                <h3>主な機能</h3>
+                <div class="feature-list">
+                    <div class="feature-item">
+                        <i class="fas fa-check"></i>
+                        <span>商品検索・フィルタリング</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check"></i>
+                        <span>ショッピングカート機能</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check"></i>
+                        <span>ユーザー認証・認可</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check"></i>
+                        <span>決済処理（Stripe）</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check"></i>
+                        <span>注文履歴管理</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check"></i>
+                        <span>レスポンシブデザイン</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check"></i>
+                        <span>管理者ダッシュボード</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check"></i>
+                        <span>在庫管理システム</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="project-info">
+                <h3>開発のポイント</h3>
+                <p>このプロジェクトでは、スケーラブルなアーキテクチャの設計に重点を置きました。Reactのコンポーネント設計により再利用性の高いコードを実現し、Node.jsの非同期処理を活用してパフォーマンスを最適化しました。</p>
+                
+                <p>セキュリティ面では、JWTを使用した認証システムとStripeによる安全な決済処理を実装し、ユーザーの個人情報と決済情報を適切に保護しています。</p>
+                
+                <h3>今後の改善予定</h3>
+                <ul>
+                    <li>PWA対応によるオフライン機能</li>
+                    <li>AI による商品レコメンデーション</li>
+                    <li>多言語対応</li>
+                    <li>モバイルアプリ版の開発</li>
+                </ul>
+            </div>
+        </div>
+        
+        <a href="index.html" class="back-button">
+            <i class="fas fa-arrow-left"></i>
+            ポートフォリオに戻る
+        </a>
+    </div>
+
+    <!-- ========================================
+         テーマ切り替え機能（ライト/ダークモード）
+         ======================================== -->
+    <script>
+        // ページ読み込み時に保存されたテーマを適用
+        function applySavedTheme() {
+            const savedTheme = localStorage.getItem('theme');         // 保存されたテーマを取得
+            const body = document.body;                               // body要素を取得
+            
+            if (savedTheme === 'dark') {                             // ダークモードが保存されている場合
+                body.classList.add('dark-theme');                    // dark-themeクラスを追加
+            } else {                                                 // ライトモードの場合
+                body.classList.remove('dark-theme');                 // dark-themeクラスを削除
+            }
+        }
+
+        // ページ読み込み時に保存されたテーマを適用
+        document.addEventListener('DOMContentLoaded', applySavedTheme);
+    </script>
+</body>
+</html>

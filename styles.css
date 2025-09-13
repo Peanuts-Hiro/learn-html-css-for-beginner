@@ -1,0 +1,2152 @@
+/* ========================================
+   リセットCSS - ブラウザのデフォルトスタイルをリセット
+   ======================================== */
+* {
+    margin: 0;          /* 全要素のマージンを0に */
+    padding: 0;         /* 全要素のパディングを0に */
+    box-sizing: border-box;  /* ボックスサイズの計算方法を統一 */
+}
+
+/* ========================================
+   基本設定 - ページ全体の基本スタイル
+   ======================================== */
+html {
+    scroll-behavior: smooth;  /* スムーススクロールを有効化 */
+}
+
+body {
+    font-family: 'Noto Sans JP', sans-serif;  /* 日本語フォントを設定 */
+    line-height: 1.6;        /* 行間を1.6倍に設定 */
+    color: #333;             /* テキストの色を設定 */
+    overflow-x: hidden;      /* 横スクロールを無効化 */
+    transition: all 0.3s ease;  /* 色変更時のアニメーション */
+}
+
+/* ========================================
+   ダークテーマ - ダークモード時のスタイル
+   ======================================== */
+body.dark-theme {
+    background: #0f0f0f;     /* ダークモードの背景色（より明るく調整） */
+    color: #f8fafc;          /* ダークモードのテキスト色（より明るく調整） */
+}
+
+body.dark-theme .navbar {
+    background: rgba(15, 15, 15, 0.95);  /* ナビゲーションの背景（より明るく調整） */
+}
+
+body.dark-theme .section-title {
+    color: #f1f5f9;          /* セクションタイトルの色（より明るく調整） */
+}
+
+body.dark-theme .about {
+    background: #1a1a1a;     /* 自己紹介セクションの背景（より明るく調整） */
+}
+
+body.dark-theme .about::before {
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="code-pattern-dark" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="%23111111"/><text x="10" y="15" font-family="monospace" font-size="8" fill="%23ffffff" opacity="0.1" text-anchor="middle">{ }</text></pattern></defs><rect width="100" height="100" fill="url(%23code-pattern-dark)"/></svg>');
+}
+
+body.dark-theme .skills {
+    background: #1a1a1a;     /* スキルセクションの背景（より明るく調整） */
+}
+
+body.dark-theme .skills::before {
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="tech-pattern-dark" width="30" height="30" patternUnits="userSpaceOnUse"><rect width="30" height="30" fill="%230a0a0a"/><circle cx="15" cy="15" r="2" fill="%23ffffff" opacity="0.1"/><circle cx="25" cy="25" r="1.5" fill="%23ffffff" opacity="0.1"/><rect x="5" y="5" width="2" height="2" fill="%23ffffff" opacity="0.1"/><rect x="23" y="23" width="1.5" height="1.5" fill="%23ffffff" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23tech-pattern-dark)"/></svg>');
+}
+
+body.dark-theme .projects {
+    background: #1a1a1a;     /* プロジェクトセクションの背景（より明るく調整） */
+}
+
+body.dark-theme .projects::before {
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="project-pattern-dark" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="%23111111"/><path d="M10 10 L30 10 L30 30 L10 30 Z" fill="none" stroke="%23ffffff" stroke-width="0.5" opacity="0.1"/><path d="M15 15 L25 15 L25 25 L15 25 Z" fill="none" stroke="%23ffffff" stroke-width="0.3" opacity="0.1"/><circle cx="20" cy="20" r="1" fill="%23ffffff" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23project-pattern-dark)"/></svg>');
+}
+
+body.dark-theme .contact {
+    background: #1a1a1a;     /* お問い合わせセクションの背景（より明るく調整） */
+}
+
+body.dark-theme .contact::before {
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="contact-pattern-dark" width="25" height="25" patternUnits="userSpaceOnUse"><rect width="25" height="25" fill="%230a0a0a"/><path d="M5 5 L20 5 L20 20 L5 20 Z" fill="none" stroke="%23ffffff" stroke-width="0.3" opacity="0.1"/><path d="M8 8 L17 8 L17 17 L8 17 Z" fill="none" stroke="%23ffffff" stroke-width="0.2" opacity="0.1"/><circle cx="12.5" cy="12.5" r="0.8" fill="%23ffffff" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23contact-pattern-dark)"/></svg>');
+}
+
+body.dark-theme .hero {
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.9) 0%, rgba(10, 10, 10, 0.7) 25%, rgba(26, 26, 26, 0.5) 50%, rgba(42, 42, 42, 0.3) 75%, rgba(58, 58, 58, 0.1) 100%);  /* ダークモードのプロフェッショナルな半透明グラデーション背景 */
+    color: #f8fafc;          /* ヒーローセクションのテキスト色（より明るく調整） */
+}
+
+body.dark-theme .profile-card {
+    background: #2a2a2a;     /* プロフィールカードの背景（より明るく調整） */
+    border-color: #404040;   /* プロフィールカードのボーダー色（より明るく調整） */
+}
+
+body.dark-theme .project-card {
+    background: #2a2a2a;     /* プロジェクトカードの背景（より明るく調整） */
+    border-color: #404040;   /* プロジェクトカードのボーダー色（より明るく調整） */
+}
+
+body.dark-theme .skill-item {
+    background: #2a2a2a;     /* スキルアイテムの背景（より明るく調整） */
+    border-color: #404040;   /* スキルアイテムのボーダー色（より明るく調整） */
+}
+
+body.dark-theme .contact-form {
+    background: #2a2a2a;     /* お問い合わせフォームの背景（より明るく調整） */
+    border-color: #404040;   /* お問い合わせフォームのボーダー色（より明るく調整） */
+}
+
+body.dark-theme .form-group input,
+body.dark-theme .form-group textarea {
+    background: #3a3a3a;     /* フォーム入力欄の背景（より明るく調整） */
+    border-color: #555;      /* フォーム入力欄のボーダー色（より明るく調整） */
+    color: #f8fafc;          /* フォーム入力欄のテキスト色（より明るく調整） */
+}
+
+/* ========================================
+   プロジェクト詳細ページのダークモード対応
+   ======================================== */
+body.dark-theme .project-detail {
+    background: #1a1a1a;     /* ダークモードの背景色（より明るく調整） */
+    color: #f8fafc;          /* ダークモードのテキスト色（より明るく調整） */
+}
+
+body.dark-theme .project-info {
+    background: #2a2a2a;     /* プロジェクト情報カードの背景（より明るく調整） */
+    border-color: #404040;   /* プロジェクト情報カードのボーダー色（より明るく調整） */
+    color: #f8fafc;          /* プロジェクト情報カードのテキスト色（より明るく調整） */
+}
+
+body.dark-theme .project-info h3 {
+    color: #60a5fa;          /* プロジェクト情報の見出し色（明るい青） */
+}
+
+body.dark-theme .project-info p {
+    color: #e2e8f0;          /* プロジェクト情報の段落色（より明るいグレー） */
+}
+
+body.dark-theme .project-info ul {
+    color: #e2e8f0;          /* プロジェクト情報のリスト色（より明るいグレー） */
+}
+
+body.dark-theme .tech-item {
+    background: linear-gradient(135deg, #1e3a8a, #1e40af);  /* ダークモード用の青のグラデーション背景 */
+    color: #93c5fd;          /* ダークモード用の明るい青いテキスト */
+}
+
+body.dark-theme .screenshot {
+    background: #2a2a2a;     /* スクリーンショットカードの背景（より明るく調整） */
+    border-color: #404040;   /* スクリーンショットカードのボーダー色（より明るく調整） */
+}
+
+body.dark-theme .screenshot-caption h4 {
+    color: #60a5fa;          /* スクリーンショットキャプションの見出し色（明るい青） */
+}
+
+body.dark-theme .screenshot-caption p {
+    color: #e2e8f0;          /* スクリーンショットキャプションの段落色（より明るいグレー） */
+}
+
+body.dark-theme .features {
+    background: #2a2a2a;     /* 機能セクションの背景（より明るく調整） */
+    border-color: #404040;   /* 機能セクションのボーダー色（より明るく調整） */
+}
+
+body.dark-theme .features h3 {
+    color: #60a5fa;          /* 機能セクションの見出し色（明るい青） */
+}
+
+body.dark-theme .feature-item {
+    background: #3a3a3a;     /* 機能アイテムの背景（より明るく調整） */
+    border-color: #555;      /* 機能アイテムのボーダー色（より明るく調整） */
+}
+
+body.dark-theme .feature-item span {
+    color: #e2e8f0;          /* 機能アイテムのテキスト色（より明るいグレー） */
+}
+
+body.dark-theme .back-button {
+    background: #1e40af;     /* 戻るボタンの背景（明るい青） */
+    color: #ffffff;          /* 戻るボタンのテキスト色 */
+    box-shadow: 0 4px 15px rgba(30, 64, 175, 0.4);  /* 戻るボタンの影 */
+}
+
+body.dark-theme .back-button:hover {
+    background: #1d4ed8;     /* 戻るボタンのホバー背景（より明るい青） */
+    box-shadow: 0 6px 20px rgba(30, 64, 175, 0.5);  /* 戻るボタンのホバー影 */
+}
+
+/* ========================================
+   パーティクル背景 - 動的な背景エフェクト
+   ======================================== */
+#particles-js {
+    position: fixed;         /* 固定位置に配置 */
+    top: 0;
+    left: 0;
+    width: 100%;             /* 画面全体の幅 */
+    height: 100%;            /* 画面全体の高さ */
+    z-index: -1;             /* 他の要素の後ろに配置 */
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 25%, #334155 50%, #475569 75%, #64748b 100%);  /* プロフェッショナルなダークグラデーション背景 */
+}
+
+body.dark-theme #particles-js {
+    background: linear-gradient(135deg, #000000 0%, #0a0a0a 25%, #1a1a1a 50%, #2a2a2a 75%, #3a3a3a 100%);  /* ダークモードのプロフェッショナルな背景 */
+}
+
+/* ========================================
+   テーマ切り替えボタン - ライト/ダークモード切り替え
+   ======================================== */
+.theme-switcher {
+    display: flex;           /* フレックスボックスレイアウト */
+    align-items: center;     /* 縦方向の中央揃え */
+}
+
+.theme-btn {
+    width: 40px;             /* ボタンの幅 */
+    height: 40px;            /* ボタンの高さ */
+    border-radius: 50%;      /* 円形のボタン */
+    border: none;            /* ボーダーを削除 */
+    background: rgba(26, 115, 232, 0.1);  /* 半透明の背景色 */
+    color: #1a73e8;          /* アイコンの色 */
+    font-size: 1rem;         /* アイコンのサイズ */
+    cursor: pointer;         /* マウスカーソルをポインターに */
+    transition: all 0.3s ease;  /* ホバー時のアニメーション */
+    display: flex;           /* フレックスボックスレイアウト */
+    align-items: center;     /* 縦方向の中央揃え */
+    justify-content: center; /* 横方向の中央揃え */
+}
+
+.theme-btn:hover {
+    background: rgba(26, 115, 232, 0.2);  /* ホバー時の背景色 */
+    transform: scale(1.05);  /* ホバー時に少し拡大 */
+}
+
+body.dark-theme .theme-btn {
+    background: rgba(255, 255, 255, 0.1);  /* ダークモード時の背景色 */
+    color: #ffffff;          /* ダークモード時のアイコン色 */
+}
+
+body.dark-theme .theme-btn:hover {
+    background: rgba(255, 255, 255, 0.2);  /* ダークモード時のホバー背景色 */
+}
+
+/* カスタムカーソルを無効化 */
+.cursor {
+    display: none;
+}
+
+.cursor-follower {
+    display: none;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ========================================
+   ナビゲーション - ページ上部のメニューバー
+   ======================================== */
+.navbar {
+    position: fixed;         /* 固定位置に配置 */
+    top: 0;                  /* 画面上部に配置 */
+    width: 100%;             /* 画面全体の幅 */
+    background: rgba(255, 255, 255, 0.95);  /* 半透明の白背景 */
+    backdrop-filter: blur(20px);  /* 背景をぼかす効果 */
+    z-index: 1000;           /* 他の要素より前面に表示 */
+    padding: 0.8rem 0;       /* 上下のパディング */
+    transition: all 0.3s ease;  /* スクロール時のアニメーション */
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);  /* 影の効果 */
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);  /* 下部のボーダー */
+}
+
+/* スクロール時のナビゲーションスタイル */
+.navbar.scrolled {
+    background: rgba(255, 255, 255, 0.98);  /* スクロール時の背景色 */
+    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.1);  /* スクロール時の影 */
+    padding: 0.6rem 0;       /* スクロール時のパディング */
+}
+
+/* ナビゲーションコンテナ */
+.nav-container {
+    max-width: 1200px;       /* 最大幅を制限 */
+    margin: 0 auto;          /* 中央揃え */
+    padding: 0 2rem;         /* 左右のパディング */
+    display: flex;           /* フレックスボックスレイアウト */
+    justify-content: space-between;  /* 要素を両端に配置 */
+    align-items: center;     /* 縦方向の中央揃え */
+    gap: 2rem;               /* 要素間の間隔 */
+}
+
+/* ========================================
+   ロゴスタイル
+   ======================================== */
+.logo-text {
+    font-size: 1.4rem;       /* ロゴのフォントサイズ */
+    font-weight: 600;        /* ロゴのフォント太さ */
+    color: #1a73e8;          /* ロゴの色 */
+    text-decoration: none;   /* リンクの下線を削除 */
+    transition: all 0.3s ease;  /* ホバー時のアニメーション */
+    display: flex;           /* フレックスボックスレイアウト */
+    align-items: center;     /* 縦方向の中央揃え */
+    gap: 0.5rem;             /* アイコンとテキストの間隔 */
+    white-space: nowrap;     /* テキストの改行を防止 */
+}
+
+/* ロゴのホバー効果 */
+.logo-text:hover {
+    color: #1557b0;          /* ホバー時の色 */
+    transform: translateY(-1px);  /* ホバー時に少し上に移動 */
+}
+
+/* ロゴアイコン */
+.logo-icon {
+    font-size: 1.5rem;       /* アイコンのサイズ */
+    color: #34a853;          /* アイコンの色 */
+}
+
+/* ========================================
+   ナビゲーションメニュー
+   ======================================== */
+.nav-menu {
+    display: flex;           /* フレックスボックスレイアウト */
+    list-style: none;        /* リストスタイルを削除 */
+    gap: 0.5rem;             /* メニューアイテム間の間隔 */
+    margin: 0;               /* マージンを削除 */
+    padding: 0;              /* パディングを削除 */
+    align-items: center;     /* 縦方向の中央揃え */
+}
+
+/* ナビゲーションリンク */
+.nav-link {
+    color: #5f6368;          /* リンクの色 */
+    text-decoration: none;   /* リンクの下線を削除 */
+    font-weight: 500;        /* フォントの太さ */
+    font-size: 0.9rem;       /* フォントサイズ */
+    transition: all 0.3s ease;  /* ホバー時のアニメーション */
+    position: relative;      /* 相対位置（疑似要素用） */
+    display: flex;           /* フレックスボックスレイアウト */
+    align-items: center;     /* 縦方向の中央揃え */
+    gap: 0.4rem;             /* アイコンとテキストの間隔 */
+    padding: 0.6rem 1rem;    /* 内側の余白 */
+    border-radius: 20px;     /* 角を丸く */
+    white-space: nowrap;     /* テキストの改行を防止 */
+}
+
+/* ナビゲーションリンクのホバー効果 */
+.nav-link:hover {
+    background: rgba(26, 115, 232, 0.08);  /* ホバー時の背景色 */
+    color: #1a73e8;          /* ホバー時のテキスト色 */
+    transform: translateY(-1px);  /* ホバー時に少し上に移動 */
+}
+
+/* アクティブなナビゲーションリンク */
+.nav-link.active {
+    background: rgba(26, 115, 232, 0.1);  /* アクティブ時の背景色 */
+    color: #1a73e8;          /* アクティブ時のテキスト色 */
+}
+
+/* ナビゲーションリンクのアイコン */
+.nav-link i {
+    font-size: 0.8rem;       /* アイコンのサイズ */
+}
+
+/* ナビゲーションリンクのホバー・アクティブ状態 */
+.nav-link:hover,
+.nav-link.active {
+    color: #2563eb;          /* ホバー・アクティブ時の色 */
+}
+
+/* ========================================
+   ハンバーガーメニュー（モバイル用）
+   ======================================== */
+.hamburger {
+    display: none;           /* デフォルトでは非表示 */
+    flex-direction: column;  /* 縦方向に配置 */
+    cursor: pointer;         /* マウスカーソルをポインターに */
+}
+
+/* ハンバーガーメニューの線 */
+.bar {
+    width: 25px;             /* 線の幅 */
+    height: 3px;             /* 線の高さ */
+    background-color: #333;  /* 線の色 */
+    margin: 3px 0;           /* 線間の間隔 */
+    transition: 0.3s;        /* アニメーション時間 */
+}
+
+/* ========================================
+   ヒーローセクション - メインの紹介部分
+   ======================================== */
+.hero {
+    min-height: 100vh;       /* 最小高さを画面全体に設定 */
+    display: flex;           /* フレックスボックスレイアウト */
+    align-items: center;     /* 縦方向の中央揃え */
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.8) 0%, rgba(30, 41, 59, 0.6) 25%, rgba(51, 65, 85, 0.4) 50%, rgba(71, 85, 105, 0.2) 75%, rgba(100, 116, 139, 0.1) 100%);  /* プロフェッショナルな半透明グラデーション背景 */
+    color: #f8fafc;          /* 明るいテキスト色 */
+    position: relative;      /* 相対位置（子要素の絶対配置用） */
+    overflow: hidden;        /* はみ出しを隠す */
+}
+
+/* ========================================
+   ヒーロー背景アニメーション
+   ======================================== */
+.hero-bg-animation {
+    position: absolute;      /* 絶対位置に配置 */
+    top: 0;                  /* 上端に配置 */
+    left: 0;                 /* 左端に配置 */
+    width: 100%;             /* 幅を100%に */
+    height: 100%;            /* 高さを100%に */
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><pattern id="professional-pattern" width="100" height="100" patternUnits="userSpaceOnUse"><rect width="100" height="100" fill="none"/><path d="M0 0 L100 100 M100 0 L0 100" stroke="%23ffffff" stroke-width="0.3" opacity="0.05"/><path d="M25 25 L75 75 M75 25 L25 75" stroke="%23ffffff" stroke-width="0.2" opacity="0.03"/><circle cx="50" cy="50" r="1" fill="%23ffffff" opacity="0.08"/><circle cx="25" cy="25" r="0.5" fill="%23ffffff" opacity="0.06"/><circle cx="75" cy="75" r="0.5" fill="%23ffffff" opacity="0.06"/></pattern></defs><rect width="200" height="200" fill="url(%23professional-pattern)"/></svg>');  /* プロフェッショナルな幾何学パターンの背景 */
+    opacity: 0.4;            /* 透明度を設定 */
+    animation: float 25s ease-in-out infinite;  /* 浮遊アニメーション */
+}
+
+/* 浮遊アニメーションのキーフレーム */
+@keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }  /* 開始・終了位置 */
+    50% { transform: translateY(-20px) rotate(180deg); }   /* 中間位置 */
+}
+
+/* ヒーローセクションの疑似要素（背景パターン） */
+.hero::before {
+    content: '';             /* 疑似要素の内容 */
+    position: absolute;      /* 絶対位置に配置 */
+    top: 0;                  /* 上端に配置 */
+    left: 0;                 /* 左端に配置 */
+    right: 0;                /* 右端に配置 */
+    bottom: 0;               /* 下端に配置 */
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><pattern id="hero-pattern" width="80" height="80" patternUnits="userSpaceOnUse"><rect width="80" height="80" fill="none"/><path d="M0 0 L80 80 M80 0 L0 80" stroke="%23ffffff" stroke-width="0.2" opacity="0.03"/><path d="M20 20 L60 60 M60 20 L20 60" stroke="%23ffffff" stroke-width="0.1" opacity="0.02"/><circle cx="40" cy="40" r="0.8" fill="%23ffffff" opacity="0.04"/><circle cx="20" cy="20" r="0.4" fill="%23ffffff" opacity="0.03"/><circle cx="60" cy="60" r="0.4" fill="%23ffffff" opacity="0.03"/></pattern></defs><rect width="200" height="200" fill="url(%23hero-pattern)"/></svg>');  /* プロフェッショナルな幾何学パターンの背景 */
+    opacity: 0.3;            /* 透明度を設定 */
+}
+
+/* ========================================
+   ヒーローコンテナ
+   ======================================== */
+.hero-container {
+    max-width: 1200px;       /* 最大幅を制限 */
+    margin: 0 auto;          /* 中央揃え */
+    padding: 0 20px;         /* 左右のパディング */
+    display: grid;           /* グリッドレイアウト */
+    grid-template-columns: 1fr 1fr;  /* 2列の等幅グリッド */
+    gap: 4rem;               /* グリッド間の間隔 */
+    align-items: center;     /* 縦方向の中央揃え */
+    position: relative;      /* 相対位置 */
+    z-index: 1;              /* 背景より前面に表示 */
+}
+
+/* ========================================
+   ヒーローバッジ（職業表示）
+   ======================================== */
+.hero-badge {
+    display: inline-flex;    /* インラインフレックスボックス */
+    align-items: center;     /* 縦方向の中央揃え */
+    gap: 0.5rem;            /* 要素間の間隔 */
+    background: rgba(26, 115, 232, 0.1);  /* 半透明の青い背景 */
+    padding: 0.6rem 1.2rem;  /* 内側の余白 */
+    border-radius: 25px;     /* 丸角 */
+    margin-bottom: 1.5rem;   /* 下のマージン */
+    font-size: 0.9rem;       /* フォントサイズ */
+    border: 1px solid rgba(26, 115, 232, 0.2);  /* 半透明の青いボーダー */
+    color: #1a73e8;          /* Google Blueのテキスト色 */
+    font-weight: 500;        /* フォントの太さ */
+}
+
+/* ========================================
+   アニメーション定義
+   ======================================== */
+/* 左からスライドインアニメーション */
+@keyframes slideInLeft {
+    from {
+        opacity: 0;              /* 開始時は透明 */
+        transform: translateX(-50px);  /* 左に50px移動 */
+    }
+    to {
+        opacity: 1;              /* 終了時は不透明 */
+        transform: translateX(0); /* 元の位置に戻る */
+    }
+}
+
+/* ========================================
+   ヒーロータイトル（メインタイトル）
+   ======================================== */
+.hero-title {
+    font-size: 3.5rem;       /* 大きなフォントサイズ */
+    font-weight: 700;        /* 太字 */
+    margin-bottom: 1.5rem;   /* 下のマージン */
+    line-height: 1.2;        /* 行間 */
+    animation: slideInUp 1s ease-out 0.3s both;  /* 遅延付きスライドアップアニメーション */
+}
+
+/* 下からスライドアップアニメーション */
+@keyframes slideInUp {
+    from {
+        opacity: 0;              /* 開始時は透明 */
+        transform: translateY(50px);  /* 下に50px移動 */
+    }
+    to {
+        opacity: 1;              /* 終了時は不透明 */
+        transform: translateY(0); /* 元の位置に戻る */
+    }
+}
+
+/* ========================================
+   タイピングアニメーション用テキスト
+   ======================================== */
+.typing-text, .typing-text-2, .typing-text-3 {
+    display: inline-block;   /* インラインブロック要素 */
+}
+
+/* タイピングテキスト2（名前部分） */
+.typing-text-2 {
+    color: #1a73e8;          /* Google Blueの色 */
+    position: relative;      /* 相対位置（アンダーライン用） */
+}
+
+/* 点滅アニメーション（カーソル効果） */
+@keyframes blink {
+    0%, 50% { opacity: 1; }  /* 半分の時間は表示 */
+    51%, 100% { opacity: 0; } /* 半分の時間は非表示 */
+}
+
+/* ========================================
+   ハイライト（強調表示）
+   ======================================== */
+.highlight {
+    color: #fbbf24;          /* Google Yellowの色 */
+    position: relative;      /* 相対位置（アンダーライン用） */
+}
+
+/* ハイライトのアンダーライン */
+.highlight::after {
+    content: '';             /* 疑似要素の内容 */
+    position: absolute;      /* 絶対位置に配置 */
+    bottom: 0;               /* 下端に配置 */
+    left: 0;                 /* 左端に配置 */
+    width: 100%;             /* 幅を100%に */
+    height: 3px;             /* 高さ */
+    background: #fbbf24;     /* Google Yellowの背景 */
+    animation: underline 2s ease-in-out infinite;  /* アンダーラインアニメーション */
+}
+
+/* アンダーラインアニメーション */
+@keyframes underline {
+    0%, 100% { transform: scaleX(1); }    /* 通常サイズ */
+    50% { transform: scaleX(0.8); }       /* 縮小 */
+}
+
+/* ========================================
+   ヒーロー説明文
+   ======================================== */
+.hero-description {
+    font-size: 1.2rem;       /* フォントサイズ */
+    margin-bottom: 2rem;     /* 下のマージン */
+    opacity: 0.9;            /* 透明度 */
+    line-height: 1.8;        /* 行間 */
+    animation: slideInUp 1s ease-out 0.6s both;  /* 遅延付きスライドアップアニメーション */
+}
+
+/* ========================================
+   ヒーロー統計情報
+   ======================================== */
+.hero-stats {
+    display: flex;           /* フレックスボックスレイアウト */
+    gap: 2rem;              /* 要素間の間隔 */
+    margin-bottom: 2rem;    /* 下のマージン */
+    animation: slideInUp 1s ease-out 0.9s both;  /* 遅延付きスライドアップアニメーション */
+}
+
+/* ========================================
+   統計項目
+   ======================================== */
+.stat-item {
+    text-align: center;      /* テキストの中央揃え */
+}
+
+/* 統計数値 */
+.stat-number {
+    font-size: 2rem;         /* 大きなフォントサイズ */
+    font-weight: 700;        /* 太字 */
+    color: #1a73e8;          /* Google Blueの色 */
+    display: block;          /* ブロック要素として表示 */
+}
+
+/* 統計ラベル */
+.stat-label {
+    font-size: 0.9rem;       /* フォントサイズ */
+    opacity: 0.8;            /* 透明度 */
+}
+
+/* ========================================
+   ヒーローボタン群
+   ======================================== */
+.hero-buttons {
+    display: flex;           /* フレックスボックスレイアウト */
+    gap: 1rem;              /* ボタン間の間隔 */
+}
+
+/* ========================================
+   ボタンの基本スタイル
+   ======================================== */
+.btn {
+    padding: 1rem 2rem;      /* 内側の余白 */
+    border: none;            /* ボーダーなし */
+    border-radius: 50px;     /* 丸角 */
+    font-size: 1rem;         /* フォントサイズ */
+    font-weight: 600;        /* フォントの太さ */
+    text-decoration: none;   /* テキスト装飾なし */
+    transition: all 0.3s ease;  /* スムーズなトランジション */
+    cursor: pointer;         /* ポインターカーソル */
+    display: inline-flex;    /* インラインフレックスボックス */
+    align-items: center;     /* 縦方向の中央揃え */
+    gap: 0.5rem;            /* 要素間の間隔 */
+    text-align: center;      /* テキストの中央揃え */
+    position: relative;      /* 相対位置（光沢効果用） */
+    overflow: hidden;        /* はみ出しを隠す */
+}
+
+/* ボタンの光沢効果 */
+.btn::before {
+    content: '';             /* 疑似要素の内容 */
+    position: absolute;      /* 絶対位置に配置 */
+    top: 0;                  /* 上端に配置 */
+    left: -100%;             /* 左端の位置（画面外） */
+    width: 100%;             /* 幅を100%に */
+    height: 100%;            /* 高さを100%に */
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);  /* 光沢グラデーション */
+    transition: left 0.5s;   /* 左位置のトランジション */
+}
+
+/* ボタンホバー時の光沢効果 */
+.btn:hover::before {
+    left: 100%;              /* 右端に移動 */
+}
+
+/* ========================================
+   プライマリボタン（メインボタン）
+   ======================================== */
+.btn-primary {
+    background: #1a73e8;     /* Google Blueの背景 */
+    color: white;            /* 白いテキスト */
+    font-weight: 600;        /* フォントの太さ */
+}
+
+/* プライマリボタンのホバー効果 */
+.btn-primary:hover {
+    background: #1557b0;     /* 濃い青の背景 */
+    transform: translateY(-2px);  /* 上に移動 */
+    box-shadow: 0 8px 20px rgba(26, 115, 232, 0.3);  /* 影を追加 */
+}
+
+/* ========================================
+   セカンダリボタン（サブボタン）
+   ======================================== */
+.btn-secondary {
+    background: transparent; /* 透明な背景 */
+    color: #1a73e8;          /* Google Blueのテキスト色 */
+    border: 2px solid #1a73e8;  /* 青いボーダー */
+}
+
+/* セカンダリボタンのホバー効果 */
+.btn-secondary:hover {
+    background: #1a73e8;     /* Google Blueの背景 */
+    color: white;            /* 白いテキスト */
+    transform: translateY(-2px);  /* 上に移動 */
+}
+
+/* ========================================
+   プロフィールカード
+   ======================================== */
+.profile-card {
+    background: white;       /* 白い背景 */
+    border-radius: 20px;     /* 丸角 */
+    padding: 3rem;           /* 内側の余白 */
+    text-align: center;      /* テキストの中央揃え */
+    border: 1px solid #e5e7eb;  /* 薄いグレーのボーダー */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);  /* 影を追加 */
+    position: relative;      /* 相対位置 */
+    overflow: hidden;        /* はみ出しを隠す */
+}
+
+
+/* ========================================
+   アニメーション定義
+   ======================================== */
+/* 回転アニメーション */
+@keyframes rotate {
+    0% { transform: rotate(0deg); }    /* 開始角度 */
+    100% { transform: rotate(360deg); } /* 終了角度 */
+}
+
+/* 浮遊アニメーション */
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }  /* 通常位置 */
+    50% { transform: translateY(-20px); }     /* 上に浮上 */
+}
+
+/* ========================================
+   プロフィール画像
+   ======================================== */
+.profile-image {
+    width: 120px;            /* 幅 */
+    height: 120px;           /* 高さ */
+    margin: 0 auto 1.5rem;   /* 中央揃えと下のマージン */
+    position: relative;      /* 相対位置 */
+    display: flex;           /* フレックスボックスレイアウト */
+    align-items: center;     /* 縦方向の中央揃え */
+    justify-content: center; /* 横方向の中央揃え */
+}
+
+/* プロフィールアバター */
+.profile-avatar {
+    width: 100px;            /* 幅 */
+    height: 100px;           /* 高さ */
+    background: #f8f9fa;     /* ライトグレーの背景 */
+    border-radius: 50%;      /* 円形 */
+    display: flex;           /* フレックスボックスレイアウト */
+    align-items: center;     /* 縦方向の中央揃え */
+    justify-content: center; /* 横方向の中央揃え */
+    font-size: 3rem;         /* 大きなフォントサイズ */
+    color: #1a73e8;          /* Google Blueの色 */
+    position: relative;      /* 相対位置 */
+    z-index: 2;              /* 重ね順 */
+    border: 3px solid #e5e7eb;  /* 薄いグレーのボーダー */
+}
+
+/* 軌道アニメーション */
+@keyframes orbit {
+    0% { transform: translateX(-50%) rotate(0deg) translateX(100px) rotate(0deg); }  /* 開始位置 */
+    100% { transform: translateX(-50%) rotate(360deg) translateX(100px) rotate(-360deg); }  /* 終了位置 */
+}
+
+/* ========================================
+   プロフィールスキル
+   ======================================== */
+.profile-skills {
+    display: flex;           /* フレックスボックスレイアウト */
+    justify-content: center; /* 横方向の中央揃え */
+    gap: 0.5rem;            /* 要素間の間隔 */
+    margin-top: 1rem;       /* 上のマージン */
+    flex-wrap: wrap;        /* 折り返しを許可 */
+}
+
+/* スキルタグ */
+.skill-tag {
+    background: rgba(26, 115, 232, 0.1);  /* 半透明の青い背景 */
+    color: #1a73e8;          /* Google Blueのテキスト色 */
+    padding: 0.3rem 0.8rem;  /* 内側の余白 */
+    border-radius: 15px;     /* 丸角 */
+    font-size: 0.8rem;       /* フォントサイズ */
+    border: 1px solid rgba(26, 115, 232, 0.2);  /* 半透明の青いボーダー */
+}
+
+/* プロフィールカードの見出し */
+.profile-card h3 {
+    font-size: 1.5rem;       /* フォントサイズ */
+    margin-bottom: 0.5rem;   /* 下のマージン */
+    position: relative;      /* 相対位置 */
+    z-index: 2;              /* 重ね順 */
+}
+
+/* プロフィールカードの段落 */
+.profile-card p {
+    opacity: 0.8;            /* 透明度 */
+    font-size: 1.1rem;       /* フォントサイズ */
+    position: relative;      /* 相対位置 */
+    z-index: 2;              /* 重ね順 */
+}
+
+/* ========================================
+   スクロールインジケーター
+   ======================================== */
+.scroll-indicator {
+    position: absolute;      /* 絶対位置に配置 */
+    bottom: 2rem;           /* 下端から2rem */
+    left: 50%;              /* 左端から50% */
+    transform: translateX(-50%);  /* 中央揃え */
+    animation: bounce 2s infinite;  /* バウンスアニメーション */
+}
+
+/* スクロール矢印 */
+.scroll-arrow {
+    width: 40px;             /* 幅 */
+    height: 40px;            /* 高さ */
+    border: 2px solid rgba(255, 255, 255, 0.5);  /* 半透明の白いボーダー */
+    border-radius: 50%;      /* 円形 */
+    display: flex;           /* フレックスボックスレイアウト */
+    align-items: center;     /* 縦方向の中央揃え */
+    justify-content: center; /* 横方向の中央揃え */
+    cursor: pointer;         /* ポインターカーソル */
+    transition: all 0.3s ease;  /* スムーズなトランジション */
+}
+
+/* スクロール矢印のホバー効果 */
+.scroll-arrow:hover {
+    border-color: #fbbf24;   /* Google Yellowのボーダー色 */
+    color: #fbbf24;          /* Google Yellowのテキスト色 */
+    transform: scale(1.1);   /* 1.1倍に拡大 */
+}
+
+/* バウンスアニメーション */
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }  /* 通常位置 */
+    40% { transform: translateX(-50%) translateY(-10px); }  /* 上に移動 */
+    60% { transform: translateX(-50%) translateY(-5px); }   /* 中間位置 */
+}
+
+/* ========================================
+   セクション共通スタイル
+   ======================================== */
+section {
+    padding: 5rem 0;         /* 上下のパディング */
+}
+
+/* ========================================
+   セクションタイトル
+   ======================================== */
+.section-title {
+    font-size: 2.5rem;       /* 大きなフォントサイズ */
+    font-weight: 700;        /* 太字 */
+    text-align: center;      /* テキストの中央揃え */
+    margin-bottom: 3rem;     /* 下のマージン */
+    color: #1e40af;          /* 美しい青のテキスト色 */
+    position: relative;      /* 相対位置（アンダーライン用） */
+}
+
+/* セクションタイトルのアンダーライン */
+.section-title::after {
+    content: '';             /* 疑似要素の内容 */
+    position: absolute;      /* 絶対位置に配置 */
+    bottom: -10px;           /* 下端から10px上 */
+    left: 50%;               /* 左端から50% */
+    transform: translateX(-50%);  /* 中央揃え */
+    width: 60px;             /* 幅 */
+    height: 4px;             /* 高さ */
+    background: linear-gradient(90deg, #2563eb, #7c3aed);  /* 青から紫のグラデーション */
+    border-radius: 2px;      /* 丸角 */
+}
+
+/* ========================================
+   自己紹介セクション - エンジニア的な背景デザイン
+   ======================================== */
+.about {
+    background: #f8f9fa;     /* ライトグレーの背景 */
+    position: relative;      /* 相対位置（背景パターン用） */
+    overflow: hidden;        /* はみ出しを隠す */
+}
+
+/* エンジニア的な背景パターン（コード記号） */
+.about::before {
+    content: '';             /* 疑似要素の内容 */
+    position: absolute;      /* 絶対位置に配置 */
+    top: 0;                  /* 上端に配置 */
+    left: 0;                 /* 左端に配置 */
+    right: 0;                /* 右端に配置 */
+    bottom: 0;               /* 下端に配置 */
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="code-pattern" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="%23f8f9fa"/><text x="10" y="15" font-family="monospace" font-size="8" fill="%231a73e8" opacity="0.1" text-anchor="middle">{ }</text></pattern></defs><rect width="100" height="100" fill="url(%23code-pattern)"/></svg>');  /* コード記号のパターン */
+    z-index: 0;              /* 背景レイヤー */
+}
+
+/* 自己紹介セクションのコンテナ */
+.about .container {
+    position: relative;      /* 相対位置 */
+    z-index: 1;              /* 背景より前面に表示 */
+}
+
+/* 自己紹介コンテンツ */
+.about-content {
+    display: grid;           /* グリッドレイアウト */
+    grid-template-columns: 1fr 1fr;  /* 2列の等幅グリッド */
+    gap: 4rem;               /* グリッド間の間隔 */
+    align-items: center;     /* 縦方向の中央揃え */
+}
+
+/* 自己紹介バッジ */
+.about-badge {
+    display: inline-flex;    /* インラインフレックスボックス */
+    align-items: center;     /* 縦方向の中央揃え */
+    gap: 0.5rem;            /* 要素間の間隔 */
+    background: linear-gradient(135deg, #1a73e8, #34a853);  /* 青から緑のグラデーション */
+    color: white;            /* 白いテキスト */
+    padding: 0.6rem 1.2rem;  /* 内側の余白 */
+    border-radius: 25px;     /* 丸角 */
+    margin-bottom: 1.5rem;   /* 下のマージン */
+    font-size: 0.9rem;       /* フォントサイズ */
+    font-weight: 500;        /* フォントの太さ */
+    animation: slideInLeft 1s ease-out;  /* 左からスライドインアニメーション */
+}
+
+/* 自己紹介テキストの見出し */
+.about-text h3 {
+    font-size: 1.8rem;       /* フォントサイズ */
+    margin-bottom: 1.5rem;   /* 下のマージン */
+    color: #1e40af;          /* 美しい青のテキスト色 */
+    position: relative;      /* 相対位置（アンダーライン用） */
+    font-weight: 600;        /* フォントの太さを追加 */
+}
+
+/* 自己紹介テキストの見出しのアンダーライン */
+.about-text h3::after {
+    content: '';             /* 疑似要素の内容 */
+    position: absolute;      /* 絶対位置に配置 */
+    bottom: -5px;            /* 下端から5px上 */
+    left: 0;                 /* 左端に配置 */
+    width: 50px;             /* 幅 */
+    height: 3px;             /* 高さ */
+    background: linear-gradient(90deg, #1e40af, #3b82f6);  /* 美しい青のグラデーション */
+    border-radius: 2px;      /* 丸角 */
+}
+
+/* 自己紹介テキストの段落 */
+.about-text p {
+    margin-bottom: 1.5rem;   /* 下のマージン */
+    color: #374151;          /* より濃いグレーのテキスト色（視認性向上） */
+    line-height: 1.8;        /* 行間 */
+    font-size: 1.05rem;      /* フォントサイズを少し大きく */
+}
+
+/* 自己紹介の特徴 */
+.about-features {
+    margin-top: 2rem;        /* 上のマージン */
+}
+
+/* 特徴項目 */
+.feature-item {
+    display: flex;           /* フレックスボックスレイアウト */
+    align-items: center;     /* 縦方向の中央揃え */
+    gap: 1rem;              /* 要素間の間隔 */
+    margin-bottom: 1.5rem;   /* 下のマージン */
+    padding: 1rem;           /* 内側の余白 */
+    background: white;       /* 白い背景 */
+    border-radius: 15px;     /* 丸角 */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);  /* 影を追加 */
+    transition: all 0.3s ease;  /* スムーズなトランジション */
+}
+
+/* 特徴項目のホバー効果 */
+.feature-item:hover {
+    transform: translateX(10px);  /* 右に移動 */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);  /* 影を強化 */
+}
+
+/* 特徴アイコン */
+.feature-icon {
+    width: 50px;             /* 幅 */
+    height: 50px;            /* 高さ */
+    background: linear-gradient(135deg, #1a73e8, #34a853);  /* 青から緑のグラデーション */
+    border-radius: 50%;      /* 円形 */
+    display: flex;           /* フレックスボックスレイアウト */
+    align-items: center;     /* 縦方向の中央揃え */
+    justify-content: center; /* 横方向の中央揃え */
+    color: white;            /* 白いテキスト */
+    font-size: 1.2rem;       /* フォントサイズ */
+}
+
+/* 特徴コンテンツの見出し */
+.feature-content h4 {
+    font-size: 1.1rem;       /* フォントサイズ */
+    margin-bottom: 0.5rem;   /* 下のマージン */
+    color: #1e40af;          /* 美しい青のテキスト色 */
+    font-weight: 600;        /* フォントの太さを追加 */
+}
+
+/* 特徴コンテンツの段落 */
+.feature-content p {
+    color: #4b5563;          /* より濃いグレーのテキスト色（視認性向上） */
+    font-size: 0.95rem;      /* フォントサイズを少し大きく */
+    margin: 0;               /* マージンなし */
+    line-height: 1.6;        /* 行間を追加 */
+}
+
+/* 自己紹介統計 */
+.about-stats {
+    display: flex;           /* フレックスボックスレイアウト */
+    gap: 2rem;              /* 要素間の間隔 */
+    margin-top: 2rem;       /* 上のマージン */
+}
+
+/* 統計項目 */
+.stat {
+    text-align: center;      /* テキストの中央揃え */
+}
+
+/* 統計数値 */
+.stat h4 {
+    font-size: 2rem;         /* 大きなフォントサイズ */
+    font-weight: 700;        /* 太字 */
+    color: #2563eb;          /* 青のテキスト色 */
+    margin-bottom: 0.5rem;   /* 下のマージン */
+}
+
+/* 統計ラベル */
+.stat p {
+    color: #6b7280;          /* ミディアムグレーのテキスト色 */
+    font-size: 0.9rem;       /* フォントサイズ */
+}
+
+/* 自己紹介画像 */
+.about-image {
+    display: flex;           /* フレックスボックスレイアウト */
+    justify-content: center; /* 横方向の中央揃え */
+}
+
+/* 画像コンテナ */
+.image-container {
+    position: relative;      /* 相対位置 */
+    width: 300px;            /* 幅 */
+    height: 300px;           /* 高さ */
+}
+
+/* 画像プレースホルダー */
+.image-placeholder {
+    width: 100%;             /* 幅を100%に */
+    height: 100%;            /* 高さを100%に */
+    background: linear-gradient(135deg, #1a73e8 0%, #34a853 100%);  /* 青から緑のグラデーション */
+    border-radius: 20px;     /* 丸角 */
+    display: flex;           /* フレックスボックスレイアウト */
+    align-items: center;     /* 縦方向の中央揃え */
+    justify-content: center; /* 横方向の中央揃え */
+    position: relative;      /* 相対位置 */
+    overflow: hidden;        /* はみ出しを隠す */
+    box-shadow: 0 20px 40px rgba(26, 115, 232, 0.3);  /* 影を追加 */
+}
+
+/* コードアニメーション */
+.code-animation {
+    font-family: 'Courier New', monospace;  /* 等幅フォント */
+    font-size: 0.9rem;       /* フォントサイズ */
+    line-height: 1.6;        /* 行間 */
+    text-align: left;        /* 左揃え */
+    padding: 2rem;           /* 内側の余白 */
+}
+
+/* コード行 */
+.code-line {
+    margin-bottom: 0.5rem;   /* 下のマージン */
+    animation: typewriter 0.5s ease-in-out;  /* タイプライターアニメーション */
+}
+
+/* コードキーワード */
+.code-keyword { color: #ff6b6b; }  /* 赤色 */
+/* コード変数 */
+.code-variable { color: #4ecdc4; }  /* 青緑色 */
+/* コード演算子 */
+.code-operator { color: #ffe66d; }  /* 黄色 */
+/* コード文字列 */
+.code-string { color: #95e1d3; }   /* 薄い緑色 */
+/* コード関数 */
+.code-function { color: #a8e6cf; } /* 薄い緑色 */
+/* コード括弧 */
+.code-bracket { color: #ffd93d; }  /* 黄色 */
+/* コードリターン */
+.code-return { color: #ff6b6b; }  /* 赤色 */
+
+/* タイプライターアニメーション */
+@keyframes typewriter {
+    from { opacity: 0; transform: translateX(-20px); }  /* 開始位置（透明・左に移動） */
+    to { opacity: 1; transform: translateX(0); }        /* 終了位置（不透明・元の位置） */
+}
+
+/* ========================================
+   浮遊要素
+   ======================================== */
+.floating-elements {
+    position: absolute;      /* 絶対位置に配置 */
+    top: 0;                  /* 上端に配置 */
+    left: 0;                 /* 左端に配置 */
+    width: 100%;             /* 幅を100%に */
+    height: 100%;            /* 高さを100%に */
+    pointer-events: none;    /* マウスイベントを無効化 */
+}
+
+/* 浮遊要素 */
+.floating-element {
+    position: absolute;      /* 絶対位置に配置 */
+    font-size: 2rem;         /* 大きなフォントサイズ */
+    animation: floatAround 6s ease-in-out infinite;  /* 浮遊アニメーション */
+}
+
+/* 浮遊要素1 */
+.element-1 {
+    top: 10%;               /* 上端から10% */
+    left: 10%;              /* 左端から10% */
+    animation-delay: 0s;     /* アニメーション遅延なし */
+}
+
+/* 浮遊要素2 */
+.element-2 {
+    top: 20%;               /* 上端から20% */
+    right: 10%;             /* 右端から10% */
+    animation-delay: 1.5s;   /* 1.5秒遅延 */
+}
+
+/* 浮遊要素3 */
+.element-3 {
+    bottom: 20%;            /* 下端から20% */
+    left: 20%;              /* 左端から20% */
+    animation-delay: 3s;     /* 3秒遅延 */
+}
+
+/* 浮遊要素4 */
+.element-4 {
+    bottom: 10%;            /* 下端から10% */
+    right: 20%;             /* 右端から20% */
+    animation-delay: 4.5s;   /* 4.5秒遅延 */
+}
+
+/* 浮遊アニメーション */
+@keyframes floatAround {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }    /* 通常位置 */
+    25% { transform: translateY(-20px) rotate(90deg); }     /* 上に移動・90度回転 */
+    50% { transform: translateY(0px) rotate(180deg); }      /* 元の位置・180度回転 */
+    75% { transform: translateY(20px) rotate(270deg); }     /* 下に移動・270度回転 */
+}
+
+/* パルスアニメーション */
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }      /* 通常サイズ */
+    50% { transform: scale(1.05); }        /* 1.05倍に拡大 */
+}
+
+/* ========================================
+   スキルセクション - エンジニア的な背景デザイン
+   ======================================== */
+.skills {
+    background: #ffffff;     /* 白い背景 */
+    position: relative;      /* 相対位置（背景パターン用） */
+    overflow: hidden;        /* はみ出しを隠す */
+}
+
+/* エンジニア的な背景パターン（技術要素） */
+.skills::before {
+    content: '';             /* 疑似要素の内容 */
+    position: absolute;      /* 絶対位置に配置 */
+    top: 0;                  /* 上端に配置 */
+    left: 0;                 /* 左端に配置 */
+    right: 0;                /* 右端に配置 */
+    bottom: 0;               /* 下端に配置 */
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="tech-pattern" width="30" height="30" patternUnits="userSpaceOnUse"><rect width="30" height="30" fill="%23ffffff"/><circle cx="15" cy="15" r="2" fill="%231a73e8" opacity="0.1"/><circle cx="25" cy="25" r="1.5" fill="%2334a853" opacity="0.1"/><rect x="5" y="5" width="2" height="2" fill="%23ea4335" opacity="0.1"/><rect x="23" y="23" width="1.5" height="1.5" fill="%23fbbc04" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23tech-pattern)"/></svg>');  /* 技術要素のパターン */
+    z-index: 0;              /* 背景レイヤー */
+}
+
+/* スキルセクションのコンテナ */
+.skills .container {
+    position: relative;      /* 相対位置 */
+    z-index: 1;              /* 背景より前面に表示 */
+}
+
+/* スキルタブ */
+.skills-tabs {
+    display: flex;           /* フレックスボックスレイアウト */
+    justify-content: center; /* 横方向の中央揃え */
+    gap: 1rem;              /* 要素間の間隔 */
+    margin-bottom: 3rem;     /* 下のマージン */
+    flex-wrap: wrap;        /* 折り返しを許可 */
+}
+
+/* タブボタン */
+.tab-btn {
+    padding: 0.8rem 1.5rem;  /* 内側の余白 */
+    border: none;            /* ボーダーなし */
+    background: rgba(26, 115, 232, 0.08);  /* 半透明の青い背景 */
+    color: #1a73e8;          /* Google Blueのテキスト色 */
+    border-radius: 25px;     /* 丸角 */
+    cursor: pointer;         /* ポインターカーソル */
+    transition: all 0.3s ease;  /* スムーズなトランジション */
+    display: flex;           /* フレックスボックスレイアウト */
+    align-items: center;     /* 縦方向の中央揃え */
+    gap: 0.5rem;            /* 要素間の間隔 */
+    font-weight: 500;        /* フォントの太さ */
+    font-size: 0.9rem;       /* フォントサイズ */
+    position: relative;      /* 相対位置（光沢効果用） */
+    overflow: hidden;        /* はみ出しを隠す */
+}
+
+/* タブボタンの光沢効果 */
+.tab-btn::before {
+    content: '';             /* 疑似要素の内容 */
+    position: absolute;      /* 絶対位置に配置 */
+    top: 0;                  /* 上端に配置 */
+    left: -100%;             /* 左端の位置（画面外） */
+    width: 100%;             /* 幅を100%に */
+    height: 100%;            /* 高さを100%に */
+    background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.2), transparent);  /* 光沢グラデーション */
+    transition: left 0.5s;   /* 左位置のトランジション */
+}
+
+/* タブボタンホバー時の光沢効果 */
+.tab-btn:hover::before {
+    left: 100%;              /* 右端に移動 */
+}
+
+/* アクティブなタブボタン */
+.tab-btn.active {
+    background: linear-gradient(135deg, #1a73e8, #34a853);  /* 青から緑のグラデーション */
+    color: white;            /* 白いテキスト */
+    transform: translateY(-2px);  /* 上に移動 */
+    box-shadow: 0 8px 20px rgba(26, 115, 232, 0.3);  /* 影を追加 */
+}
+
+/* タブコンテンツ */
+.tab-content {
+    display: none;           /* 初期状態では非表示 */
+    animation: fadeIn 0.5s ease-in-out;  /* フェードインアニメーション */
+}
+
+/* アクティブなタブコンテンツ */
+.tab-content.active {
+    display: block;          /* 表示 */
+}
+
+/* フェードインアニメーション */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }  /* 開始位置（透明・下に移動） */
+    to { opacity: 1; transform: translateY(0); }      /* 終了位置（不透明・元の位置） */
+}
+
+/* スキルグリッド */
+.skills-grid {
+    display: grid;           /* グリッドレイアウト */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));  /* 自動フィット・最小300px */
+    gap: 2rem;               /* グリッド間の間隔 */
+}
+
+/* スキル項目 */
+.skill-item {
+    background: white;       /* 白い背景 */
+    padding: 2rem;           /* 内側の余白 */
+    border-radius: 15px;     /* 丸角 */
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);  /* 影を追加 */
+    transition: all 0.3s ease;  /* スムーズなトランジション */
+    border: 1px solid #e5e7eb;  /* 薄いグレーのボーダー */
+    display: flex;           /* フレックスボックスレイアウト */
+    align-items: center;     /* 縦方向の中央揃え */
+    gap: 1.5rem;            /* 要素間の間隔 */
+    position: relative;      /* 相対位置（装飾線用） */
+    overflow: hidden;        /* はみ出しを隠す */
+}
+
+/* スキル項目の装飾線 */
+.skill-item::before {
+    content: '';             /* 疑似要素の内容 */
+    position: absolute;      /* 絶対位置に配置 */
+    top: 0;                  /* 上端に配置 */
+    left: 0;                 /* 左端に配置 */
+    width: 4px;              /* 幅 */
+    height: 100%;            /* 高さを100%に */
+    background: linear-gradient(135deg, #1a73e8, #34a853);  /* 青から緑のグラデーション */
+    transform: scaleY(0);    /* 初期状態では縦方向に縮小 */
+    transition: transform 0.3s ease;  /* スケールのトランジション */
+}
+
+/* スキル項目ホバー時の装飾線 */
+.skill-item:hover::before {
+    transform: scaleY(1);    /* 縦方向に拡大 */
+}
+
+/* スキル項目のホバー効果 */
+.skill-item:hover {
+    transform: translateY(-5px);  /* 上に移動 */
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);  /* 影を強化 */
+}
+
+/* スキルアイコン */
+.skill-icon {
+    width: 60px;             /* 幅 */
+    height: 60px;            /* 高さ */
+    background: linear-gradient(135deg, #1a73e8, #34a853);  /* 青から緑のグラデーション */
+    border-radius: 15px;     /* 丸角 */
+    display: flex;           /* フレックスボックスレイアウト */
+    align-items: center;     /* 縦方向の中央揃え */
+    justify-content: center; /* 横方向の中央揃え */
+    color: white;            /* 白いテキスト */
+    font-size: 1.5rem;       /* フォントサイズ */
+    flex-shrink: 0;          /* 縮小を防ぐ */
+}
+
+/* スキル情報 */
+.skill-info {
+    flex: 1;                 /* 残りのスペースを占有 */
+}
+
+/* スキル情報の見出し */
+.skill-info h4 {
+    font-size: 1.1rem;       /* フォントサイズ */
+    margin-bottom: 0.5rem;   /* 下のマージン */
+    color: #1e40af;          /* 美しい青のテキスト色 */
+    font-weight: 600;        /* フォントの太さを追加 */
+}
+
+/* スキルバー */
+.skill-bar {
+    width: 100%;             /* 幅を100%に */
+    height: 8px;             /* 高さ */
+    background: #e5e7eb;     /* ライトグレーの背景 */
+    border-radius: 4px;      /* 丸角 */
+    overflow: hidden;        /* はみ出しを隠す */
+    margin-bottom: 0.5rem;   /* 下のマージン */
+}
+
+/* スキル進捗 */
+.skill-progress {
+    height: 100%;            /* 高さを100%に */
+    background: linear-gradient(90deg, #1e40af, #3b82f6);  /* 美しい青のグラデーション */
+    border-radius: 4px;      /* 丸角 */
+    width: 0%;               /* 初期幅は0% */
+    transition: width 2s ease-in-out;  /* 幅のトランジション */
+    position: relative;      /* 相対位置（光沢効果用） */
+}
+
+/* スキル進捗の光沢効果 */
+.skill-progress::after {
+    content: '';             /* 疑似要素の内容 */
+    position: absolute;      /* 絶対位置に配置 */
+    top: 0;                  /* 上端に配置 */
+    left: 0;                 /* 左端に配置 */
+    right: 0;                /* 右端に配置 */
+    bottom: 0;               /* 下端に配置 */
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);  /* 光沢グラデーション */
+    animation: shimmer 2s infinite;  /* 光沢アニメーション */
+}
+
+/* 光沢アニメーション */
+@keyframes shimmer {
+    0% { transform: translateX(-100%); }  /* 開始位置（左端） */
+    100% { transform: translateX(100%); } /* 終了位置（右端） */
+}
+
+/* スキルパーセンテージ */
+.skill-percentage {
+    font-size: 0.9rem;       /* フォントサイズ */
+    color: #4b5563;          /* より濃いグレーのテキスト色（視認性向上） */
+    font-weight: 600;        /* フォントの太さを強化 */
+}
+
+/* ========================================
+   プロジェクトセクション - エンジニア的な背景デザイン
+   ======================================== */
+.projects {
+    background: #f8f9fa;     /* ライトグレーの背景 */
+    position: relative;      /* 相対位置（背景パターン用） */
+    overflow: hidden;        /* はみ出しを隠す */
+}
+
+/* エンジニア的な背景パターン（プロジェクト要素） */
+.projects::before {
+    content: '';             /* 疑似要素の内容 */
+    position: absolute;      /* 絶対位置に配置 */
+    top: 0;                  /* 上端に配置 */
+    left: 0;                 /* 左端に配置 */
+    right: 0;                /* 右端に配置 */
+    bottom: 0;               /* 下端に配置 */
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="project-pattern" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="%23f8f9fa"/><path d="M10 10 L30 10 L30 30 L10 30 Z" fill="none" stroke="%231a73e8" stroke-width="0.5" opacity="0.1"/><path d="M15 15 L25 15 L25 25 L15 25 Z" fill="none" stroke="%2334a853" stroke-width="0.3" opacity="0.1"/><circle cx="20" cy="20" r="1" fill="%23ea4335" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23project-pattern)"/></svg>');  /* プロジェクト要素のパターン */
+    z-index: 0;              /* 背景レイヤー */
+}
+
+/* プロジェクトセクションのコンテナ */
+.projects .container {
+    position: relative;      /* 相対位置 */
+    z-index: 1;              /* 背景より前面に表示 */
+}
+
+/* プロジェクトグリッド */
+.projects-grid {
+    display: grid;           /* グリッドレイアウト */
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));  /* 自動フィット・最小350px */
+    gap: 2rem;               /* グリッド間の間隔 */
+}
+
+/* プロジェクトカード */
+.project-card {
+    background: white;       /* 白い背景 */
+    border-radius: 20px;     /* 丸角 */
+    overflow: hidden;        /* はみ出しを隠す */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);  /* 影を追加 */
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);  /* スムーズなトランジション */
+    position: relative;      /* 相対位置 */
+    border: 1px solid rgba(255, 255, 255, 0.2);  /* 半透明の白いボーダー */
+}
+
+/* プロジェクトカードの疑似要素 */
+.project-card::before {
+    content: '';             /* 疑似要素の内容 */
+    position: absolute;      /* 絶対位置に配置 */
+    top: 0;                  /* 上端に配置 */
+    left: 0;                 /* 左端に配置 */
+    right: 0;                /* 右端に配置 */
+    bottom: 0;               /* 下端に配置 */
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));  /* 半透明のグラデーション背景 */
+    opacity: 0;              /* 初期状態では透明 */
+    transition: opacity 0.3s ease;  /* 透明度のトランジション */
+    z-index: 1;              /* 重ね順 */
+}
+
+/* プロジェクトカードホバー時の疑似要素 */
+.project-card:hover::before {
+    opacity: 1;              /* 不透明に */
+}
+
+/* プロジェクトカードのホバー効果 */
+.project-card:hover {
+    transform: translateY(-15px) scale(1.02);  /* 上に移動・拡大 */
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);  /* 影を強化 */
+}
+
+/* プロジェクトカードの子要素 */
+.project-card > * {
+    position: relative;      /* 相対位置 */
+    z-index: 2;              /* 重ね順 */
+}
+
+/* プロジェクト画像 */
+.project-image {
+    height: 200px;           /* 高さ */
+    background: linear-gradient(135deg, #1a73e8 0%, #34a853 100%);  /* 青から緑のグラデーション */
+    display: flex;           /* フレックスボックスレイアウト */
+    align-items: center;     /* 縦方向の中央揃え */
+    justify-content: center; /* 横方向の中央揃え */
+    font-size: 3rem;         /* 大きなフォントサイズ */
+    color: white;            /* 白いテキスト */
+    position: relative;      /* 相対位置 */
+    overflow: hidden;        /* はみ出しを隠す */
+}
+
+/* プロジェクト画像の背景パターン */
+.project-image::before {
+    content: '';             /* 疑似要素の内容 */
+    position: absolute;      /* 絶対位置に配置 */
+    top: 0;                  /* 上端に配置 */
+    left: 0;                 /* 左端に配置 */
+    right: 0;                /* 右端に配置 */
+    bottom: 0;               /* 下端に配置 */
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="circuit" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 0 10 L 20 10 M 10 0 L 10 20" stroke="white" stroke-width="0.5" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23circuit)"/></svg>');  /* 回路パターン */
+    animation: movePattern 20s linear infinite;  /* パターン移動アニメーション */
+}
+
+/* パターン移動アニメーション */
+@keyframes movePattern {
+    0% { transform: translateX(0) translateY(0); }  /* 開始位置 */
+    100% { transform: translateX(20px) translateY(20px); } /* 終了位置 */
+}
+
+/* プロジェクトコンテンツ */
+.project-content {
+    padding: 2rem;           /* 内側の余白 */
+    position: relative;      /* 相対位置 */
+}
+
+/* プロジェクトコンテンツの見出し */
+.project-content h3 {
+    font-size: 1.3rem;       /* フォントサイズ */
+    margin-bottom: 1rem;     /* 下のマージン */
+    color: #1e40af;          /* 美しい青のテキスト色 */
+    position: relative;      /* 相対位置（アンダーライン用） */
+    font-weight: 600;        /* フォントの太さを追加 */
+}
+
+/* プロジェクトコンテンツの見出しのアンダーライン */
+.project-content h3::after {
+    content: '';             /* 疑似要素の内容 */
+    position: absolute;      /* 絶対位置に配置 */
+    bottom: -5px;            /* 下端から5px上 */
+    left: 0;                 /* 左端に配置 */
+    width: 30px;             /* 幅 */
+    height: 2px;             /* 高さ */
+    background: linear-gradient(90deg, #1e40af, #3b82f6);  /* 美しい青のグラデーション */
+    border-radius: 1px;      /* 丸角 */
+}
+
+/* プロジェクトコンテンツの段落 */
+.project-content p {
+    color: #4b5563;          /* より濃いグレーのテキスト色（視認性向上） */
+    margin-bottom: 1.5rem;   /* 下のマージン */
+    line-height: 1.7;        /* 行間を改善 */
+    font-size: 1.05rem;      /* フォントサイズを少し大きく */
+}
+
+/* プロジェクト技術 */
+.project-tech {
+    display: flex;           /* フレックスボックスレイアウト */
+    flex-wrap: wrap;        /* 折り返しを許可 */
+    gap: 0.5rem;            /* 要素間の間隔 */
+    margin-bottom: 1.5rem;   /* 下のマージン */
+}
+
+/* 技術タグ */
+.tech-tag {
+    background: linear-gradient(135deg, #e8f0fe, #d2e3fc);  /* 薄い青のグラデーション */
+    color: #1a73e8;          /* Google Blueのテキスト色 */
+    padding: 0.4rem 1rem;    /* 内側の余白 */
+    border-radius: 20px;     /* 丸角 */
+    font-size: 0.8rem;       /* フォントサイズ */
+    font-weight: 500;        /* フォントの太さ */
+    border: 1px solid rgba(26, 115, 232, 0.1);  /* 半透明の青いボーダー */
+    transition: all 0.3s ease;  /* スムーズなトランジション */
+    position: relative;      /* 相対位置（光沢効果用） */
+    overflow: hidden;        /* はみ出しを隠す */
+}
+
+/* 技術タグの光沢効果 */
+.tech-tag::before {
+    content: '';             /* 疑似要素の内容 */
+    position: absolute;      /* 絶対位置に配置 */
+    top: 0;                  /* 上端に配置 */
+    left: -100%;             /* 左端の位置（画面外） */
+    width: 100%;             /* 幅を100%に */
+    height: 100%;            /* 高さを100%に */
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);  /* 光沢グラデーション */
+    transition: left 0.5s;   /* 左位置のトランジション */
+}
+
+/* 技術タグホバー時の光沢効果 */
+.tech-tag:hover::before {
+    left: 100%;              /* 右端に移動 */
+}
+
+/* 技術タグのホバー効果 */
+.tech-tag:hover {
+    transform: translateY(-2px);  /* 上に移動 */
+    box-shadow: 0 5px 15px rgba(26, 115, 232, 0.2);  /* 影を追加 */
+}
+
+/* プロジェクトリンク群 */
+.project-links {
+    display: flex;           /* フレックスボックスレイアウト */
+    gap: 0.75rem;           /* 要素間の間隔を調整 */
+    justify-content: space-between;  /* 両端揃えで配置 */
+    margin-top: 1.5rem;     /* 上のマージンを追加 */
+}
+
+/* プロジェクトリンク */
+.project-link {
+    color: #1e40af;          /* 美しい青のテキスト色 */
+    text-decoration: none;   /* テキスト装飾なし */
+    font-weight: 500;        /* フォントの太さ */
+    transition: all 0.3s ease;  /* スムーズなトランジション */
+    display: flex;           /* フレックスボックスレイアウト */
+    align-items: center;     /* 縦方向の中央揃え */
+    gap: 0.5rem;            /* 要素間の間隔 */
+    padding: 0.75rem 1.25rem;  /* 内側の余白を調整 */
+    border-radius: 8px;      /* 角を少し丸く */
+    background: rgba(30, 64, 175, 0.08);  /* 半透明の青い背景 */
+    border: 1px solid rgba(30, 64, 175, 0.2);  /* 半透明の青いボーダー */
+    position: relative;      /* 相対位置（光沢効果用） */
+    overflow: hidden;        /* はみ出しを隠す */
+    flex: 1;                 /* 均等な幅で配置 */
+    justify-content: center; /* 中央揃え */
+    font-size: 0.9rem;       /* フォントサイズを調整 */
+}
+
+/* プロジェクトリンクの光沢効果 */
+.project-link::before {
+    content: '';             /* 疑似要素の内容 */
+    position: absolute;      /* 絶対位置に配置 */
+    top: 0;                  /* 上端に配置 */
+    left: -100%;             /* 左端の位置（画面外） */
+    width: 100%;             /* 幅を100%に */
+    height: 100%;            /* 高さを100%に */
+    background: linear-gradient(90deg, transparent, rgba(37, 99, 235, 0.2), transparent);  /* 光沢グラデーション */
+    transition: left 0.5s;   /* 左位置のトランジション */
+}
+
+/* プロジェクトリンクホバー時の光沢効果 */
+.project-link:hover::before {
+    left: 100%;              /* 右端に移動 */
+}
+
+/* プロジェクトリンクのホバー効果 */
+.project-link:hover {
+    color: white;            /* 白いテキスト */
+    background: #1e40af;     /* 美しい青の背景 */
+    transform: translateY(-2px);  /* 上に移動 */
+    box-shadow: 0 5px 15px rgba(30, 64, 175, 0.3);  /* 影を追加 */
+    border-color: #1e40af;   /* ボーダー色を変更 */
+}
+
+/* ========================================
+   お問い合わせセクション - エンジニア的な背景デザイン
+   ======================================== */
+.contact {
+    background: #ffffff;     /* 白い背景 */
+    position: relative;      /* 相対位置（背景パターン用） */
+    overflow: hidden;        /* はみ出しを隠す */
+}
+
+/* エンジニア的な背景パターン（コンタクト要素） */
+.contact::before {
+    content: '';             /* 疑似要素の内容 */
+    position: absolute;      /* 絶対位置に配置 */
+    top: 0;                  /* 上端に配置 */
+    left: 0;                 /* 左端に配置 */
+    right: 0;                /* 右端に配置 */
+    bottom: 0;               /* 下端に配置 */
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="contact-pattern" width="25" height="25" patternUnits="userSpaceOnUse"><rect width="25" height="25" fill="%23ffffff"/><path d="M5 5 L20 5 L20 20 L5 20 Z" fill="none" stroke="%231a73e8" stroke-width="0.3" opacity="0.1"/><path d="M8 8 L17 8 L17 17 L8 17 Z" fill="none" stroke="%2334a853" stroke-width="0.2" opacity="0.1"/><circle cx="12.5" cy="12.5" r="0.8" fill="%23ea4335" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23contact-pattern)"/></svg>');  /* コンタクト要素のパターン */
+    z-index: 0;              /* 背景レイヤー */
+}
+
+/* お問い合わせセクションのコンテナ */
+.contact .container {
+    position: relative;      /* 相対位置 */
+    z-index: 1;              /* 背景より前面に表示 */
+}
+
+/* お問い合わせコンテンツ */
+.contact-content {
+    display: grid;           /* グリッドレイアウト */
+    grid-template-columns: 1fr 1fr;  /* 2列の等幅グリッド */
+    gap: 4rem;               /* グリッド間の間隔 */
+}
+
+/* お問い合わせ情報の見出し */
+.contact-info h3 {
+    font-size: 1.8rem;       /* フォントサイズ */
+    margin-bottom: 1rem;     /* 下のマージン */
+    color: #1e40af;          /* 美しい青のテキスト色 */
+    font-weight: 600;        /* フォントの太さを追加 */
+}
+
+/* お問い合わせ情報の段落 */
+.contact-info p {
+    color: #4b5563;          /* より濃いグレーのテキスト色（視認性向上） */
+    margin-bottom: 2rem;     /* 下のマージン */
+    line-height: 1.8;        /* 行間 */
+    font-size: 1.05rem;      /* フォントサイズを少し大きく */
+}
+
+/* お問い合わせ項目群 */
+.contact-items {
+    margin-bottom: 2rem;     /* 下のマージン */
+}
+
+/* お問い合わせ項目 */
+.contact-item {
+    display: flex;           /* フレックスボックスレイアウト */
+    align-items: center;     /* 縦方向の中央揃え */
+    gap: 1rem;              /* 要素間の間隔 */
+    margin-bottom: 1rem;     /* 下のマージン */
+    color: #4b5563;          /* より濃いグレーのテキスト色（視認性向上） */
+    font-size: 1.05rem;      /* フォントサイズを少し大きく */
+}
+
+/* お問い合わせ項目のアイコン */
+.contact-item i {
+    color: #1e40af;          /* 美しい青の色 */
+    font-size: 1.2rem;       /* フォントサイズ */
+    width: 20px;             /* 幅 */
+}
+
+/* ソーシャルリンク群 */
+.social-links {
+    display: flex;           /* フレックスボックスレイアウト */
+    gap: 1rem;              /* 要素間の間隔 */
+}
+
+/* ソーシャルリンク */
+.social-link {
+    width: 50px;             /* 幅 */
+    height: 50px;            /* 高さ */
+    background: #f8fafc;     /* より明るいグレーの背景 */
+    border-radius: 50%;      /* 円形 */
+    display: flex;           /* フレックスボックスレイアウト */
+    align-items: center;     /* 縦方向の中央揃え */
+    justify-content: center; /* 横方向の中央揃え */
+    color: #1e40af;          /* 美しい青のテキスト色 */
+    text-decoration: none;   /* テキスト装飾なし */
+    transition: all 0.3s ease;  /* スムーズなトランジション */
+    font-size: 1.2rem;       /* フォントサイズ */
+    border: 2px solid #e5e7eb;  /* 薄いボーダーを追加 */
+}
+
+/* ソーシャルリンクのホバー効果 */
+.social-link:hover {
+    background: #1e40af;     /* 美しい青の背景 */
+    color: white;            /* 白いテキスト */
+    transform: translateY(-3px);  /* 上に移動 */
+    border-color: #1e40af;   /* ボーダー色を変更 */
+}
+
+/* お問い合わせフォーム */
+.contact-form {
+    background: #f8f9fa;     /* ライトグレーの背景 */
+    padding: 2rem;           /* 内側の余白 */
+    border-radius: 20px;     /* 丸角 */
+    border: 1px solid #e5e7eb;  /* 薄いグレーのボーダー */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);  /* 影を追加 */
+    position: relative;      /* 相対位置 */
+    overflow: hidden;        /* はみ出しを隠す */
+}
+
+/* フォームグループ */
+.form-group {
+    margin-bottom: 1.5rem;   /* 下のマージン */
+}
+
+/* フォーム入力フィールド */
+.form-group input,
+.form-group textarea {
+    width: 100%;             /* 幅を100%に */
+    padding: 1rem;           /* 内側の余白 */
+    border: 1px solid #d1d5db;  /* 薄いグレーのボーダー */
+    border-radius: 15px;     /* 丸角 */
+    font-size: 1rem;         /* フォントサイズ */
+    transition: all 0.3s ease;  /* スムーズなトランジション */
+    font-family: inherit;    /* フォントファミリーを継承 */
+    background: white;       /* 白い背景 */
+    position: relative;      /* 相対位置 */
+}
+
+/* フォーム入力フィールドのフォーカス効果 */
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;           /* アウトラインなし */
+    border-color: #1e40af;   /* 美しい青のボーダー色 */
+    box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.1), 0 5px 15px rgba(30, 64, 175, 0.1);  /* 影を追加 */
+    transform: translateY(-2px);  /* 上に移動 */
+    background: white;       /* 白い背景 */
+}
+
+/* テキストエリア */
+.form-group textarea {
+    resize: vertical;        /* 縦方向のリサイズのみ許可 */
+    min-height: 120px;       /* 最小高さ */
+}
+
+/* ========================================
+   フッター
+   ======================================== */
+.footer {
+    background: linear-gradient(135deg, #202124 0%, #3c4043 100%);  /* ダークグレーのグラデーション背景 */
+    color: white;            /* 白いテキスト */
+    text-align: center;      /* テキストの中央揃え */
+    padding: 3rem 0;         /* 上下のパディング */
+    position: relative;      /* 相対位置（背景パターン用） */
+    overflow: hidden;        /* はみ出しを隠す */
+}
+
+/* フッターの背景パターン（星） */
+.footer::before {
+    content: '';             /* 疑似要素の内容 */
+    position: absolute;      /* 絶対位置に配置 */
+    top: 0;                  /* 上端に配置 */
+    left: 0;                 /* 左端に配置 */
+    right: 0;                /* 右端に配置 */
+    bottom: 0;               /* 下端に配置 */
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="stars" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="0.5" fill="white" opacity="0.3"/></pattern></defs><rect width="100" height="100" fill="url(%23stars)"/></svg>');  /* 星のパターン */
+    animation: twinkle 10s ease-in-out infinite;  /* きらめきアニメーション */
+}
+
+/* きらめきアニメーション */
+@keyframes twinkle {
+    0%, 100% { opacity: 0.3; }  /* 通常の透明度 */
+    50% { opacity: 0.8; }       /* 明るい透明度 */
+}
+
+/* フッターのコンテナ */
+.footer .container {
+    position: relative;      /* 相対位置 */
+    z-index: 1;              /* 背景より前面に表示 */
+}
+
+/* ========================================
+   追加のアニメーション効果
+   ======================================== */
+/* 左からスライドインアニメーション */
+@keyframes slideInLeft {
+    from {
+        opacity: 0;              /* 開始時は透明 */
+        transform: translateX(-50px);  /* 左に50px移動 */
+    }
+    to {
+        opacity: 1;              /* 終了時は不透明 */
+        transform: translateX(0); /* 元の位置に戻る */
+    }
+}
+
+/* 右からスライドインアニメーション */
+@keyframes slideInRight {
+    from {
+        opacity: 0;              /* 開始時は透明 */
+        transform: translateX(50px);   /* 右に50px移動 */
+    }
+    to {
+        opacity: 1;              /* 終了時は不透明 */
+        transform: translateX(0); /* 元の位置に戻る */
+    }
+}
+
+/* 下からスライドアップアニメーション */
+@keyframes slideInUp {
+    from {
+        opacity: 0;              /* 開始時は透明 */
+        transform: translateY(50px);  /* 下に50px移動 */
+    }
+    to {
+        opacity: 1;              /* 終了時は不透明 */
+        transform: translateY(0); /* 元の位置に戻る */
+    }
+}
+
+/* ズームインアニメーション */
+@keyframes zoomIn {
+    from {
+        opacity: 0;              /* 開始時は透明 */
+        transform: scale(0.8);   /* 0.8倍に縮小 */
+    }
+    to {
+        opacity: 1;              /* 終了時は不透明 */
+        transform: scale(1);     /* 元のサイズに戻る */
+    }
+}
+
+/* フェードインアニメーション */
+@keyframes fadeIn {
+    from {
+        opacity: 0;              /* 開始時は透明 */
+    }
+    to {
+        opacity: 1;              /* 終了時は不透明 */
+    }
+}
+
+
+
+
+/* ========================================
+   3D効果
+   ======================================== */
+.card-3d {
+    transform-style: preserve-3d;  /* 3D変換を保持 */
+    transition: transform 0.3s ease;  /* スムーズなトランジション */
+}
+
+/* 3Dカードのホバー効果 */
+.card-3d:hover {
+    transform: rotateY(10deg) rotateX(5deg);  /* Y軸とX軸に回転 */
+}
+
+
+/* ========================================
+   レスポンシブデザイン
+   ======================================== */
+/* タブレット・スマートフォン向け（768px以下） */
+@media (max-width: 768px) {
+    /* ハンバーガーメニュー */
+    .hamburger {
+        display: flex;           /* フレックスボックスレイアウト */
+    }
+
+    /* ナビゲーションメニュー */
+    .nav-menu {
+        position: fixed;      /* 固定位置 */
+        left: -100%;         /* 左端から100%左（画面外） */
+        top: 70px;           /* 上端から70px */
+        flex-direction: column;  /* 縦方向のフレックスボックス */
+        background-color: white;  /* 白い背景 */
+        width: 100%;         /* 幅を100%に */
+        text-align: center;  /* テキストの中央揃え */
+        transition: 0.3s;    /* スムーズなトランジション */
+        box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);  /* 影を追加 */
+        padding: 2rem 0;     /* 上下のパディング */
+    }
+
+    /* アクティブなナビゲーションメニュー */
+    .nav-menu.active {
+        left: 0;             /* 左端に配置 */
+    }
+
+    /* ナビゲーションメニューのリスト項目 */
+    .nav-menu li {
+        margin: 1rem 0;      /* 上下のマージン */
+    }
+
+    /* ハンバーガーメニューのアクティブ状態 */
+    .hamburger.active .bar:nth-child(2) {
+        opacity: 0;          /* 2番目の線を透明に */
+    }
+
+    .hamburger.active .bar:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);  /* 1番目の線を回転 */
+    }
+
+    .hamburger.active .bar:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);  /* 3番目の線を回転 */
+    }
+
+    /* ヒーローコンテナ */
+    .hero-container {
+        grid-template-columns: 1fr;  /* 1列のグリッド */
+        text-align: center;  /* テキストの中央揃え */
+        gap: 2rem;          /* グリッド間の間隔 */
+    }
+
+    /* ヒーロータイトル */
+    .hero-title {
+        font-size: 2.5rem;   /* フォントサイズ */
+    }
+
+    /* ヒーロー統計 */
+    .hero-stats {
+        flex-direction: column;  /* 縦方向のフレックスボックス */
+        gap: 1rem;          /* 要素間の間隔 */
+    }
+
+    /* スキルタブ */
+    .skills-tabs {
+        flex-direction: column;  /* 縦方向のフレックスボックス */
+        align-items: center; /* 横方向の中央揃え */
+    }
+
+    /* タブボタン */
+    .tab-btn {
+        width: 100%;         /* 幅を100%に */
+        max-width: 300px;    /* 最大幅を制限 */
+        justify-content: center; /* 横方向の中央揃え */
+    }
+
+    /* ヒーローボタン */
+    .hero-buttons {
+        justify-content: center; /* 横方向の中央揃え */
+        flex-wrap: wrap;    /* 折り返しを許可 */
+    }
+
+    /* 自己紹介コンテンツ */
+    .about-content {
+        grid-template-columns: 1fr;  /* 1列のグリッド */
+        gap: 2rem;          /* グリッド間の間隔 */
+    }
+
+    /* 自己紹介統計 */
+    .about-stats {
+        justify-content: center; /* 横方向の中央揃え */
+    }
+
+    /* お問い合わせコンテンツ */
+    .contact-content {
+        grid-template-columns: 1fr;  /* 1列のグリッド */
+        gap: 2rem;          /* グリッド間の間隔 */
+    }
+
+    /* スキルグリッド */
+    .skills-grid {
+        grid-template-columns: 1fr;  /* 1列のグリッド */
+    }
+
+    /* プロジェクトグリッド */
+    .projects-grid {
+        grid-template-columns: 1fr;  /* 1列のグリッド */
+    }
+
+    /* スキル項目 */
+    .skill-items {
+        grid-template-columns: repeat(2, 1fr);  /* 2列のグリッド */
+    }
+}
+
+/* スマートフォン向け（480px以下） */
+@media (max-width: 480px) {
+    /* ヒーロータイトル */
+    .hero-title {
+        font-size: 2rem;     /* フォントサイズ */
+    }
+
+    /* セクションタイトル */
+    .section-title {
+        font-size: 2rem;     /* フォントサイズ */
+    }
+
+    /* 自己紹介統計 */
+    .about-stats {
+        flex-direction: column;  /* 縦方向のフレックスボックス */
+        gap: 1rem;          /* 要素間の間隔 */
+    }
+
+    /* スキル項目 */
+    .skill-items {
+        grid-template-columns: 1fr;  /* 1列のグリッド */
+    }
+
+    /* 自己紹介の特徴 */
+    .about-features {
+        margin-top: 1rem;   /* 上のマージン */
+    }
+
+    /* 特徴項目 */
+    .feature-item {
+        flex-direction: column;  /* 縦方向のフレックスボックス */
+        text-align: center;  /* テキストの中央揃え */
+        gap: 0.5rem;        /* 要素間の間隔 */
+    }
+
+    /* 画像コンテナ */
+    .image-container {
+        width: 250px;        /* 幅 */
+        height: 250px;       /* 高さ */
+    }
+
+    /* プロジェクトリンク */
+    .project-links {
+        flex-direction: column;  /* 縦方向のフレックスボックス */
+        gap: 0.5rem;           /* 縦方向の間隔を調整 */
+    }
+    
+    .project-link {
+        padding: 0.6rem 1rem;  /* モバイルでのパディングを調整 */
+        font-size: 0.85rem;    /* モバイルでのフォントサイズを調整 */
+    }
+
+    /* お問い合わせ項目群 */
+    .contact-items {
+        margin-bottom: 1rem; /* 下のマージン */
+    }
+
+    /* お問い合わせ項目 */
+    .contact-item {
+        justify-content: center; /* 横方向の中央揃え */
+        text-align: center;  /* テキストの中央揃え */
+    }
+
+    /* ソーシャルリンク群 */
+    .social-links {
+        justify-content: center; /* 横方向の中央揃え */
+    }
+}
+
+/* ========================================
+   高度なアニメーション効果
+   ======================================== */
+/* フェードインアップアニメーション */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;              /* 開始時は透明 */
+        transform: translateY(30px);  /* 下に30px移動 */
+    }
+    to {
+        opacity: 1;              /* 終了時は不透明 */
+        transform: translateY(0); /* 元の位置に戻る */
+    }
+}
+
+/* フェードインアップクラス */
+.fade-in-up {
+    animation: fadeInUp 0.6s ease-out;  /* フェードインアップアニメーション */
+}
+
+/* ========================================
+   スクロールアニメーション用のクラス
+   ======================================== */
+.animate-on-scroll {
+    opacity: 0;              /* 初期状態では透明 */
+    transform: translateY(30px);  /* 下に30px移動 */
+    transition: all 0.6s ease-out;  /* スムーズなトランジション */
+}
+
+/* アニメーション済みの状態 */
+.animate-on-scroll.animated {
+    opacity: 1;              /* 不透明に */
+    transform: translateY(0); /* 元の位置に戻る */
+}
+
+/* ========================================
+   マウス追従カーソル
+   ======================================== */
+.cursor {
+    position: fixed;         /* 固定位置 */
+    width: 20px;             /* 幅 */
+    height: 20px;            /* 高さ */
+    background: rgba(255, 255, 255, 0.8);  /* 半透明の白い背景 */
+    border-radius: 50%;      /* 円形 */
+    pointer-events: none;    /* マウスイベントを無効化 */
+    z-index: 9999;           /* 最前面に表示 */
+    transition: all 0.1s ease;  /* スムーズなトランジション */
+    mix-blend-mode: difference;  /* ブレンドモード */
+}
+
+/* カーソルフォロワー */
+.cursor-follower {
+    position: fixed;         /* 固定位置 */
+    width: 40px;             /* 幅 */
+    height: 40px;            /* 高さ */
+    border: 2px solid rgba(255, 255, 255, 0.3);  /* 半透明の白いボーダー */
+    border-radius: 50%;      /* 円形 */
+    pointer-events: none;    /* マウスイベントを無効化 */
+    z-index: 9998;           /* カーソルの後ろに表示 */
+    transition: all 0.2s ease;  /* スムーズなトランジション */
+}
+
+/* ========================================
+   ローディングアニメーション
+   ======================================== */
+.loading {
+    position: fixed;         /* 固定位置 */
+    top: 0;                  /* 上端に配置 */
+    left: 0;                 /* 左端に配置 */
+    width: 100%;             /* 幅を100%に */
+    height: 100%;            /* 高さを100%に */
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);  /* グラデーション背景 */
+    display: flex;           /* フレックスボックスレイアウト */
+    align-items: center;     /* 縦方向の中央揃え */
+    justify-content: center; /* 横方向の中央揃え */
+    z-index: 10000;          /* 最前面に表示 */
+    transition: opacity 0.5s ease;  /* 透明度のトランジション */
+}
+
+/* ローディングの非表示状態 */
+.loading.hidden {
+    opacity: 0;              /* 透明に */
+    pointer-events: none;    /* マウスイベントを無効化 */
+}
+
+/* ローダー */
+.loader {
+    width: 50px;             /* 幅 */
+    height: 50px;            /* 高さ */
+    border: 3px solid rgba(255, 255, 255, 0.3);  /* 半透明の白いボーダー */
+    border-top: 3px solid white;  /* 上部の白いボーダー */
+    border-radius: 50%;      /* 円形 */
+    animation: spin 1s linear infinite;  /* 回転アニメーション */
+}
+
+/* 回転アニメーション */
+@keyframes spin {
+    0% { transform: rotate(0deg); }    /* 開始角度 */
+    100% { transform: rotate(360deg); } /* 終了角度 */
+}
+
+/* ========================================
+   パーティクル背景の追加スタイル
+   ======================================== */
+#particles-js canvas {
+    position: absolute;      /* 絶対位置に配置 */
+    top: 0;                  /* 上端に配置 */
+    left: 0;                 /* 左端に配置 */
+    width: 100%;             /* 幅を100%に */
+    height: 100%;            /* 高さを100%に */
+}
+
+/* ========================================
+   スクロール進行バー
+   ======================================== */
+.scroll-progress {
+    position: fixed;         /* 固定位置 */
+    top: 0;                  /* 上端に配置 */
+    left: 0;                 /* 左端に配置 */
+    width: 0%;               /* 初期幅は0% */
+    height: 3px;             /* 高さ */
+    background: linear-gradient(90deg, #667eea, #764ba2);  /* グラデーション背景 */
+    z-index: 1001;           /* 重ね順 */
+    transition: width 0.1s ease;  /* 幅のトランジション */
+}
+
+/* ========================================
+   ホバー時の磁石効果
+   ======================================== */
+.magnetic {
+    transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);  /* スムーズなトランジション */
+}
+
+/* 磁石効果のホバー状態 */
+.magnetic:hover {
+    transform: scale(1.05);  /* 1.05倍に拡大 */
+}
+
+
